@@ -7,6 +7,7 @@ import {
   retailBrandSuggestions,
   retailSpecificationFields,
 } from "../../data/retailProductProfiles";
+import MiniMartBarcodeIntake from "./MiniMartBarcodeIntake";
 import Button from "../ui/Button";
 import Modal from "../ui/Modal";
 
@@ -112,6 +113,8 @@ export default function RetailProductFormModal({
   const [form, setForm] = useState(() => buildInitialForm(product, config));
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
+  const [barcodeBlocked, setBarcodeBlocked] = useState(false);
+  const [intakeEpoch, setIntakeEpoch] = useState(0);
 
   const specificationFields = useMemo(
     () => retailSpecificationFields(businessType, form.category),
@@ -123,6 +126,7 @@ export default function RetailProductFormModal({
     setForm(buildInitialForm(product, config));
     setError("");
     setIsSaving(false);
+    setBarcodeBlocked(false);
   }, [config, open, product]);
 
   if (!config) return null;
@@ -189,7 +193,7 @@ export default function RetailProductFormModal({
 
   async function handleSubmit(event) {
     event.preventDefault();
-    if (isSaving) return;
+    if (isSaving || barcodeBlocked) return;
 
     setError("");
     if (
@@ -213,7 +217,13 @@ export default function RetailProductFormModal({
         category: form.category.trim(),
         retailDetails: cleanRetailDetails(form.retailDetails),
       });
-      onClose();
+      if (!product && event.nativeEvent.submitter?.dataset.scanNext === "true") {
+        setForm(buildInitialForm(null, config));
+        setBarcodeBlocked(false);
+        setIntakeEpoch(value => value + 1);
+      } else {
+        onClose();
+      }
     } catch (saveError) {
       setError(saveError.message);
     } finally {
@@ -238,6 +248,27 @@ export default function RetailProductFormModal({
       {error ? <div className="form-alert form-alert-error">{error}</div> : null}
 
       <form className="product-form retail-product-form" onSubmit={handleSubmit}>
+        {businessType === "provision_mini_mart" && <MiniMartBarcodeIntake
+          key={intakeEpoch}
+          value={form.retailDetails?.barcode || ""}
+          productId={product?.id}
+          disabled={isSaving}
+          onBlock={setBarcodeBlocked}
+          onChange={value => handleDetailChange("barcode", value)}
+          onApply={(details, barcode, sourceUrl) => setForm(current => ({
+            ...current,
+            name: current.name.trim() ? current.name : details.name || "",
+            brand: current.brand.trim() ? current.brand : details.brand || "",
+            category: current.category.trim() ? current.category : details.category || "",
+            sku: current.sku.trim() ? current.sku : `BC-${barcode}`,
+            retailDetails: {
+              ...current.retailDetails,
+              barcode,
+              packSize: current.retailDetails?.packSize || details.packSize || "",
+              barcodeCatalogueSource: sourceUrl,
+            },
+          }))}
+        />}
         <div className="form-section-heading">
           <span>Product classification</span>
           <p>Category and brand are used to keep different product families visibly separated throughout StockFlow.</p>
@@ -322,7 +353,7 @@ export default function RetailProductFormModal({
 
         {specificationFields.length ? (
           <div className="form-grid form-grid-three retail-specification-grid">
-            {specificationFields.map((field) => (
+            {specificationFields.filter(field => businessType !== "provision_mini_mart" || field.key !== "barcode").map((field) => (
               <label key={field.key}>
                 {field.label}
                 {field.options ? (
@@ -460,7 +491,8 @@ export default function RetailProductFormModal({
           <Button variant="secondary" onClick={handleClose} disabled={isSaving}>
             Cancel
           </Button>
-          <Button type="submit" disabled={isSaving}>
+          {businessType === "provision_mini_mart" && !product && <Button type="submit" data-scan-next="true" disabled={isSaving || barcodeBlocked}>Save & scan next</Button>}
+          <Button type="submit" disabled={isSaving || barcodeBlocked}>
             {isSaving ? "Saving..." : product ? "Save changes" : "Add product"}
           </Button>
         </div>

@@ -1,4 +1,5 @@
 from django.urls import path
+from .barcode_views import BusinessBarcodeLookupAPIView
 
 from .branch_views import BranchInventoryAPIView, BranchTransferListCreateAPIView
 
@@ -22,6 +23,7 @@ from .photo_views import ProductPhotoUploadAPIView, ProductPhotoContentAPIView
 from .video_views import ProductVideoUploadAPIView, ProductVideoContentAPIView
 
 urlpatterns = [
+    path("businesses/<uuid:business_id>/barcode-lookup/", BusinessBarcodeLookupAPIView.as_view(), name="business-barcode-lookup"),
     path('businesses/<uuid:business_id>/products/<uuid:product_id>/photo/', ProductPhotoUploadAPIView.as_view(), name='product-photo-upload'),
     path('businesses/<uuid:business_id>/products/<uuid:product_id>/photo/prepare/', ProductPhotoUploadAPIView.as_view(), {'prepare': True}, name='product-photo-prepare'),
     path('product-photos/<uuid:photo_id>/<uuid:version>/', ProductPhotoContentAPIView.as_view(), name='product-photo-content'),

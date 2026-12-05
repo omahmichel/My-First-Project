@@ -366,6 +366,8 @@ class ProductSerializer(serializers.ModelSerializer):
 
     @transaction.atomic
     def create(self, validated_data):
+        from .barcode_validation import check_barcode_for_save
+        check_barcode_for_save(self.context["business"], validated_data.get("retail_details", {}))
         # Creates one business-wide product and assigns opening stock to the selected branch.
         opening_stock = int(validated_data.pop("stock", 0) or 0)
         product = Product(
@@ -422,7 +424,10 @@ class ProductSerializer(serializers.ModelSerializer):
 
         return product
 
+    @transaction.atomic
     def update(self, instance, validated_data):
+        from .barcode_validation import check_barcode_for_save
+        check_barcode_for_save(self.context["business"], validated_data.get("retail_details", instance.retail_details), instance)
         # Product identity/pricing stay business-wide; low-stock level applies to all branches.
         low_stock_changed = "low_stock_level" in validated_data
         for field_name, value in validated_data.items():
