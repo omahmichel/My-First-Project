@@ -266,6 +266,12 @@ export default function RetailProductFormModal({
               barcode,
               packSize: current.retailDetails?.packSize || details.packSize || "",
               barcodeCatalogueSource: sourceUrl,
+              additionalSpecifications: [
+                ...normalizeAdditionalSpecifications(current.retailDetails),
+                ...(details.additionalSpecifications || []).filter(item =>
+                  !normalizeAdditionalSpecifications(current.retailDetails).some(existing =>
+                    existing.label.trim().toLowerCase() === item.label.trim().toLowerCase())),
+              ],
             },
           }))}
         />}

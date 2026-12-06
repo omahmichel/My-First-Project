@@ -10,6 +10,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import UserRateThrottle
 from rest_framework.views import APIView
 
+from .general_barcode_catalogue import lookup_product
 from .models import Product
 from .views import BusinessProductAccessMixin
 
@@ -34,7 +35,7 @@ def catalogue_product(code):
         "Accept": "application/json",
     })
     try:
-        with urlopen(request, timeout=7) as response:
+        with urlopen(request, timeout=4) as response:
             raw = response.read(262145)
         if len(raw) > 262144:
             return {"status": "unavailable"}
@@ -86,4 +87,4 @@ class BusinessBarcodeLookupAPIView(BusinessProductAccessMixin, APIView):
                        .values("id", "name", "sku", "is_active")[:10])
         if matches:
             return Response({"status": "existing", "matches": matches})
-        return Response(catalogue_product(code))
+        return Response(lookup_product(code, catalogue_product))

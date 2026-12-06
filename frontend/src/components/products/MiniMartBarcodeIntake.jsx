@@ -45,7 +45,7 @@ export default function MiniMartBarcodeIntake({ value, onChange, onApply, onBloc
     }
     const ticket = ++generation.current;
     const aborter = new AbortController(); controller.current = aborter;
-    const timer = setTimeout(() => aborter.abort(), 15000);
+    const timer = setTimeout(() => aborter.abort(), 20000);
     setBusy(true); callbacks.current.onBlock(true);
     setMessage(`Barcode received: ${code}. Looking up product…`);
     try {
@@ -62,9 +62,15 @@ export default function MiniMartBarcodeIntake({ value, onChange, onApply, onBloc
         callbacks.current.onBlock(false);
         if (response.status === "matched") {
           callbacks.current.onApply(response.details, code, response.sourceUrl);
-          setMessage("Available details filled into empty fields. Check the name, category and pack size against the package. Enter prices, stock and expiry yourself.");
+          setMessage("Available details filled into empty fields. Check the name, category, size and additional specifications against the package. Enter prices, stock and expiry yourself.");
         } else {
-          setMessage(response.status === "unknown" ? "Barcode received, but no food catalogue match. Enter the product details manually; the barcode is retained." : "Catalogue temporarily unavailable. Barcode retained; retry or enter details manually.");
+          const messages = {
+            unknown: "Barcode received. No matching record in the free product catalogues. Enter the missing details; the barcode is retained.",
+            limited: "Barcode received. The free general-product service is at its request limit or needs a short pause. Try later or enter details manually. No payment is required.",
+            invalid: "The catalogue rejected this barcode. Check every digit against the package, including leading zeros.",
+            unavailable: "Barcode received, but a catalogue could not be checked. This does not mean the product is missing. Try later or enter details manually.",
+          };
+          setMessage(messages[response.status] || messages.unavailable);
         }
       }
     } catch (error) {
@@ -175,7 +181,7 @@ export default function MiniMartBarcodeIntake({ value, onChange, onApply, onBloc
 
   return <section className="mini-mart-barcode" aria-label="Barcode product intake">
     <strong>Scan a product to fill its details</strong>
-    <p>Food catalogue coverage varies. Prices and stock remain yours to enter.</p>
+    <p>Scan food, toiletries, cosmetics, household goods and other retail products. Autofill depends on a catalogue match. Prices and stock remain yours to enter.</p>
     <label>Product barcode
       <input value={value || ""} inputMode="numeric" autoComplete="off" maxLength={14}
         disabled={disabled || scanning} onChange={e => changeCode(e.target.value)}
@@ -197,6 +203,7 @@ export default function MiniMartBarcodeIntake({ value, onChange, onApply, onBloc
       </label>}
     </div>}
     <p role="status" aria-live="polite">{message}</p>
+    {result?.source === "UPCitemdb" && <small>Product data: <a href={result.sourceUrl} target="_blank" rel="noreferrer">UPCitemdb</a>. Review before saving.</small>}
     {result?.source === "Open Food Facts" && <small>Product data: <a href={result.sourceUrl} target="_blank" rel="noreferrer">Open Food Facts</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a>. Review before saving.</small>}
   </section>;
 }
