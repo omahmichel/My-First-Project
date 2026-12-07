@@ -12,6 +12,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
+import SaleBarcodeLookup from "../../components/sales/SaleBarcodeLookup";
 import ProductPhotoThumbnail from "../../components/products/ProductPhotoThumbnail";
 import ProductPhotoCapture, { ProductPhotoSessionProvider } from "../../components/products/ProductPhotoCapture";
 import Button from "../../components/ui/Button";
@@ -209,6 +210,7 @@ export default function NewSalePage() {
   const navigate = useNavigate();
   const {
     business,
+    activeBranchId,
     products,
     customers,
     inventoryLoading,
@@ -830,6 +832,12 @@ export default function NewSalePage() {
 
       <section className="new-sale-layout">
         <div className="sale-product-panel panel-card">
+          <SaleBarcodeLookup
+            key={`${business.id}:${activeBranchId}`}
+            products={products} businessId={business.id} branchId={activeBranchId}
+            loading={inventoryLoading} error={inventoryError} disabled={saleSaving}
+            cart={cart} onAdd={addToCart}
+          />
           <div className="sale-product-toolbar">
             <label className="table-search">
               <Search size={18} />
