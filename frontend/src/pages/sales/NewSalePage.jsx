@@ -29,6 +29,7 @@ import { formatCurrency } from "../../utils/formatters";
 import PaymentFeeBreakdown from "../../components/ui/PaymentFeeBreakdown";
 
 import "../../styles/sales-product-navigator.css";
+import "../../styles/beauty-sale-availability.css";
 import "../../styles/payment-code.css";
 
 const MOBILE_MONEY_NETWORK_LABELS = {
@@ -206,6 +207,15 @@ function productVariantSummary(product, businessType) {
 }
 
 
+// A record may be searchable even when it cannot be sold.
+function beautySaleReason(product) {
+  if (product.status !== "active" || product.isActive === false) return "Inactive";
+  const available = Number(product.availableStock ?? product.stock ?? 0);
+  if (!Number.isFinite(available) || available < 0) return "Check stock";
+  if (available >= 1) return "";
+  return Number(product.reservedStock) > 0 ? "Fully reserved" : "Out of stock";
+}
+
 export default function NewSalePage() {
   const navigate = useNavigate();
   const {
@@ -230,6 +240,15 @@ export default function NewSalePage() {
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
+  const [availability, setAvailability] = useState("all");
+  const isBeautySale = business.type === "cosmetics_beauty";
+  useEffect(() => {
+    if (isBeautySale) {
+      setCategory("all");
+      setSearch("");
+      setAvailability("all");
+    }
+  }, [isBeautySale, business.id, activeBranchId]);
   const [cart, setCart] = useState([]);
   const [customerId, setCustomerId] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("cash");
@@ -316,14 +335,21 @@ export default function NewSalePage() {
     return totals;
   }, [customers, sales]);
 
-  const activeProducts = products.filter(
-    (product) =>
-      product.status === "active" &&
-      Number(product.availableStock ?? product.stock ?? 0) > 0,
-  );
+  // Use the same branch records as the scanner, including unavailable ones.
+  const inBeautyBranch = (product) =>
+    Boolean(business.id && activeBranchId) &&
+    String(product.businessId) === String(business.id) &&
+    String(product.branchId) === String(activeBranchId);
+  const catalogueProducts = isBeautySale
+    ? products.filter(inBeautyBranch)
+    : products.filter(
+        (product) =>
+          product.status === "active" &&
+          Number(product.availableStock ?? product.stock ?? 0) > 0,
+      );
   const categories = [
     ...new Set(
-      activeProducts
+      catalogueProducts
         .map((product) => String(product.category ?? "").trim())
         .filter(Boolean),
     ),
@@ -333,8 +359,8 @@ export default function NewSalePage() {
       sensitivity: "base",
     }),
   );
-  const filteredProducts = activeProducts.filter((product) => {
-    const query = search.trim().toLowerCase();
+  const query = search.trim().toLowerCase();
+  const matchedProducts = catalogueProducts.filter((product) => {
     const matchesQuery =
       !query ||
       [
@@ -354,9 +380,18 @@ export default function NewSalePage() {
           String(value).toLowerCase().includes(query),
         );
 
-    return matchesQuery &&
-      (category === "all" || product.category === category);
+    const categoryName = isBeautySale ? String(product.category ?? "").trim() : product.category;
+    return matchesQuery && (category === "all" || categoryName === category);
   });
+
+  const unavailableCount = isBeautySale
+    ? matchedProducts.filter((product) => beautySaleReason(product)).length
+    : 0;
+  const filteredProducts = !isBeautySale || availability === "all"
+    ? matchedProducts
+    : matchedProducts.filter((product) =>
+        Boolean(beautySaleReason(product)) === (availability === "unavailable"),
+      );
 
   // Separates tiles by size and the five retail routes by brand/model/variant.
   const productSections = buildProductSections(filteredProducts, business.type);
@@ -411,6 +446,8 @@ export default function NewSalePage() {
 
   function addToCart(product) {
     if (saleSaving) return;
+    if (isBeautySale && (inventoryLoading || inventoryError ||
+      !inBeautyBranch(product) || beautySaleReason(product))) return;
 
     setError("");
     resetCheckoutKey();
@@ -843,14 +880,20 @@ export default function NewSalePage() {
               <Search size={18} />
               <input
                 value={search}
-                onChange={(event) => setSearch(event.target.value)}
+                onChange={(event) => {
+                  setSearch(event.target.value);
+                  if (isBeautySale) setAvailability("all");
+                }}
                 placeholder="Search product, SKU, brand, model, size or specification..."
                 disabled={saleSaving}
               />
             </label>
             <select
               value={category}
-              onChange={(event) => setCategory(event.target.value)}
+              onChange={(event) => {
+                setCategory(event.target.value);
+                if (isBeautySale) setAvailability("all");
+              }}
               disabled={saleSaving}
             >
               <option value="all">All categories</option>
@@ -860,15 +903,39 @@ export default function NewSalePage() {
             </select>
           </div>
 
+          {isBeautySale && !inventoryLoading && !inventoryError && activeBranchId && (
+            <div className="beauty-sale-filters" role="group" aria-label="Filter by availability">
+              {[
+                ["all", "All", matchedProducts.length],
+                ["available", "Available", matchedProducts.length - unavailableCount],
+                ["unavailable", "Unavailable", unavailableCount],
+              ].map(([id, label, count]) => (
+                <button key={id} type="button" aria-pressed={availability === id}
+                  onClick={() => setAvailability(id)}>
+                  {label} <b>{count}</b>
+                </button>
+              ))}
+            </div>
+          )}
+
           <div className="sale-product-catalog">
             {!productSections.length ? (
               <div className="sale-product-catalog-empty">
                 <Search size={24} />
-                <strong>No matching products</strong>
-                <span>
-                  Try another product name, SKU, category, brand, model, size,
-                  colour or specification.
-                </span>
+                {isBeautySale && (inventoryLoading || inventoryError || !activeBranchId) ? (
+                  <strong>{inventoryLoading ? "Loading branch inventory…" :
+                    inventoryError ? "Could not load branch inventory" : "Select a branch"}</strong>
+                ) : isBeautySale && matchedProducts.length > 0 ? (
+                  <strong>Choose All to see items with other stock statuses.</strong>
+                ) : (
+                  <>
+                    <strong>No matching products</strong>
+                    <span>
+                      Try another product name, SKU, category, brand, model, size,
+                      colour or specification.
+                    </span>
+                  </>
+                )}
               </div>
             ) : (
               productSections.map((section) => (
@@ -909,15 +976,18 @@ export default function NewSalePage() {
                         {group.products.map((product) => {
                           const variantSummary =
                             productVariantSummary(product, business.type);
+                          const reason = isBeautySale ? beautySaleReason(product) : "";
+                          const unavailable = Boolean(reason) ||
+                            (isBeautySale && (inventoryLoading || Boolean(inventoryError)));
 
                           return (
                             <div className="sf-photo-product" key={product.id}>
                             <button
                               type="button"
-                              className="pos-product-card"
+                              className={reason ? "pos-product-card beauty-sale-unavailable" : "pos-product-card"}
                               key={product.id}
                               onClick={() => addToCart(product)}
-                              disabled={saleSaving}
+                              disabled={saleSaving || unavailable}
                             >
                               <span
                                 className={`pos-product-image ${
@@ -933,6 +1003,9 @@ export default function NewSalePage() {
 
                               <div>
                                 <strong>{product.name}</strong>
+                                {isBeautySale && product.sku && (
+                                  <small className="beauty-sale-sku">{product.sku}</small>
+                                )}
                                 {variantSummary ? (
                                   <span>{variantSummary}</span>
                                 ) : null}
@@ -946,8 +1019,9 @@ export default function NewSalePage() {
                               <b>
                                 {formatCurrency(product.sellingPrice)}
                               </b>
+                              {reason && <small className="beauty-sale-reason">{reason}</small>}
                             </button>
-                            <ProductPhotoCapture product={product} disabled={saleSaving} />
+                            {!reason && <ProductPhotoCapture product={product} disabled={saleSaving} />}
                             </div>
                           );
                         })}
