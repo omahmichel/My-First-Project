@@ -532,6 +532,64 @@ export async function shareInvoice(
 
 
 
+// Measure both columns before filling the header, so the body always starts below it.
+function drawPaymentReceiptHeader(pdf, receipt, business, pageWidth, margin) {
+  const width = pageWidth - 2 * margin;
+  const title = "PAYMENT RECEIPT";
+  const number = safeText(receipt.receiptNumber, "Receipt");
+  pdf.setFont("helvetica", "bold");
+  pdf.setFontSize(11);
+  const titleWidth = pdf.getTextWidth(title);
+  pdf.setFontSize(13);
+  const rightWidth = Math.min(width * 0.4, Math.max(titleWidth, pdf.getTextWidth(number)) + 6);
+  const leftWidth = width - rightWidth - 18;
+
+  // Wrap with the same font metrics used for printing. Keep all lines left-aligned
+  // for the shop and right-aligned for the receipt reference and date.
+  function block(text, style, size, maxWidth, y, align = "left") {
+    pdf.setFont("helvetica", style);
+    pdf.setFontSize(size);
+    const lines = pdf.splitTextToSize(text.replace(/\s+/g, " "), maxWidth, {
+      doKerning: false,
+    });
+    const bottom = y + (lines.length - 1) * size * pdf.getLineHeightFactor();
+    return { lines, style, size, y, align, bottom };
+  }
+
+  const name = safeText(business?.name, "Business");
+  let shop = block(name, "bold", 17, leftWidth, 37);
+  while (shop.lines.length > 3 && shop.size > 12) {
+    shop = block(name, "bold", shop.size - 1, leftWidth, 37);
+  }
+  const phone = block(safeText(business?.phone, "Phone not recorded"),
+    "normal", 8.5, leftWidth, shop.bottom + 18);
+  const heading = block(title, "bold", 11, rightWidth, 32, "right");
+  let reference = block(number, "bold", 13, rightWidth, 52, "right");
+  while (reference.lines.length > 1 && reference.size > 10) {
+    reference = block(number, "bold", reference.size - 1, rightWidth, 52, "right");
+  }
+  const date = block(formatDocumentDate(receipt.createdAt),
+    "normal", 8.5, rightWidth, reference.bottom + 17, "right");
+
+  const fields = [shop, phone, heading, reference, date];
+  const deals = businessDealsInText(business);
+  if (deals) {
+    fields.push(block(deals, "normal", 6.1, width,
+      Math.max(phone.bottom + 13, date.bottom + 9)));
+  }
+  const height = Math.max(92, ...fields.map((field) => field.bottom + 14));
+  pdf.setFillColor(15, 42, 30);
+  pdf.rect(0, 0, pageWidth, height, "F");
+  pdf.setTextColor(255, 255, 255);
+  for (const field of fields) {
+    pdf.setFont("helvetica", field.style);
+    pdf.setFontSize(field.size);
+    const x = field.align === "right" ? pageWidth - margin : margin;
+    pdf.text(field.lines, x, field.y, { align: field.align });
+  }
+  return height;
+}
+
 // Creates a branded receipt for one payment made against a sale.
 export function createReceiptPdf(receipt, sale, business) {
   if (!receipt) {
@@ -548,57 +606,15 @@ export function createReceiptPdf(receipt, sale, business) {
   const pageHeight = pdf.internal.pageSize.getHeight();
   const margin = 34;
 
-  pdf.setFillColor(15, 42, 30);
-  pdf.rect(0, 0, pageWidth, 92, "F");
-
-  pdf.setTextColor(255, 255, 255);
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(17);
-  pdf.text(safeText(business?.name, "Business"), margin, 37);
-
-  pdf.setFont("helvetica", "normal");
-  pdf.setFontSize(8.5);
-  pdf.text(
-    safeText(business?.phone, "Phone not recorded"),
-    margin,
-    55,
-  );
-
-  pdf.setFont("helvetica", "bold");
-  pdf.setFontSize(11);
-  pdf.text("PAYMENT RECEIPT", pageWidth - margin, 32, {
-    align: "right",
-  });
-
-  pdf.setFontSize(13);
-  pdf.text(
-    safeText(receipt.receiptNumber, "Receipt"),
-    pageWidth - margin,
-    52,
-    { align: "right" },
-  );
-
-  pdf.setFont("helvetica", "normal");
-  pdf.setFontSize(8.5);
-  pdf.text(
-    formatDocumentDate(receipt.createdAt),
-    pageWidth - margin,
-    69,
-    { align: "right" },
-  );
-
-  drawBusinessDealsIn(pdf, business, {
-    x: margin,
-    y: 78,
-    maxWidth: pageWidth - margin * 2,
-    fontSize: 6.1,
-  });
+  const headerHeight = drawPaymentReceiptHeader(pdf, receipt, business, pageWidth, margin);
+  const labelY = headerHeight + 30;
+  const valueY = headerHeight + 49;
 
   pdf.setTextColor(35, 53, 44);
   pdf.setFont("helvetica", "bold");
   pdf.setFontSize(8);
-  pdf.text("RECEIVED FROM", margin, 122);
-  pdf.text("PAYMENT METHOD", pageWidth - margin, 122, {
+  pdf.text("RECEIVED FROM", margin, labelY);
+  pdf.text("PAYMENT METHOD", pageWidth - margin, labelY, {
     align: "right",
   });
 
@@ -606,16 +622,16 @@ export function createReceiptPdf(receipt, sale, business) {
   pdf.text(
     safeText(receipt.customerName, "Walk-in customer"),
     margin,
-    141,
+    valueY,
   );
   pdf.text(
     formatPaymentMethod(receipt.paymentMethod),
     pageWidth - margin,
-    141,
+    valueY,
     { align: "right" },
   );
 
-  const amountY = 183;
+  const amountY = headerHeight + 91;
   // Layers the amount block for a clean printed-card appearance.
   pdf.setFillColor(222, 234, 227);
   pdf.roundedRect(
@@ -665,7 +681,7 @@ export function createReceiptPdf(receipt, sale, business) {
     startY: amountY + 55,
     body: detailRows,
     theme: "plain",
-    margin: { left: margin, right: margin },
+    margin: { left: margin, right: margin, bottom: 55 },
     styles: {
       cellPadding: 5.5,
       font: "helvetica",
@@ -686,14 +702,14 @@ export function createReceiptPdf(receipt, sale, business) {
 
   if (sale?.items?.length) {
     autoTable(pdf, {
-      startY: (pdf.lastAutoTable?.finalY ?? 290) + 15,
+      startY: (pdf.lastAutoTable?.finalY ?? amountY + 107) + 15,
       head: [["Items covered by this sale", "Qty"]],
       body: sale.items.map((item) => [
         documentItemDescription(item),
         `${Number(item.quantity || 0)} ${safeText(item.unit, "unit")}(s)`,
       ]),
       theme: "grid",
-      margin: { left: margin, right: margin },
+      margin: { left: margin, right: margin, bottom: 55 },
       styles: {
         cellPadding: 5,
         font: "helvetica",
