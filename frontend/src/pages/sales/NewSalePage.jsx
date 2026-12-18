@@ -1,11 +1,19 @@
 import {
+  ArrowUp,
+  Banknote,
   Check,
+  CreditCard,
+  LayoutGrid,
+  ListTree,
   Minus,
+  Package,
   Plus,
   Printer,
+  ScanLine,
   Search,
   ShoppingBag,
   ShieldCheck,
+  Smartphone,
   Trash2,
   UserPlus,
 } from "lucide-react";
@@ -241,6 +249,24 @@ export default function NewSalePage() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("all");
   const [availability, setAvailability] = useState("all");
+  const [showScanner, setShowScanner] = useState(false);
+  const [grouped, setGrouped] = useState(false);
+  const scanPanel = useRef(null);
+  const scanButton = useRef(null);
+  const cataloguePanel = useRef(null);
+  const basket = useRef(null);
+  const isRetail = RETAIL_BUSINESS_TYPES.includes(business.type);
+  const compactGrid = isRetail && !grouped;
+
+  useEffect(() => {
+    if (showScanner) scanPanel.current?.querySelector("input:not(:disabled)")?.focus();
+  }, [showScanner, activeBranchId, inventoryLoading]);
+
+  function focusPanel(panel) {
+    panel.current?.focus({ preventScroll: true });
+    panel.current?.scrollIntoView({ block: "start" });
+  }
+
   const isBeautySale = business.type === "cosmetics_beauty";
   useEffect(() => {
     if (isBeautySale) {
@@ -868,27 +894,47 @@ export default function NewSalePage() {
       ) : null}
 
       <section className="new-sale-layout">
-        <div className="sale-product-panel panel-card">
-          <SaleBarcodeLookup
-            key={`${business.id}:${activeBranchId}`}
-            products={products} businessId={business.id} branchId={activeBranchId}
-            loading={inventoryLoading} error={inventoryError} disabled={saleSaving}
-            cart={cart} onAdd={addToCart}
-          />
-          <div className="sale-product-toolbar">
+        <div className="sale-product-panel panel-card" ref={cataloguePanel} tabIndex={-1} role="region" aria-label="Product catalogue">
+          <div className="sf-catalogue-search">
             <label className="table-search">
-              <Search size={18} />
+              <Search size={19} aria-hidden="true" />
               <input
+                type="search"
+                aria-label="Search products by name, SKU, brand, model or specification"
                 value={search}
                 onChange={(event) => {
                   setSearch(event.target.value);
                   if (isBeautySale) setAvailability("all");
                 }}
-                placeholder="Search product, SKU, brand, model, size or specification..."
+                placeholder="Search products, brand or SKU"
                 disabled={saleSaving}
               />
             </label>
+            <button type="button" className="sf-scan-toggle" ref={scanButton}
+              aria-label={showScanner ? "Close barcode lookup" : "Scan barcode"}
+              aria-pressed={showScanner} aria-expanded={showScanner} aria-controls="sale-scan-area"
+              onClick={() => setShowScanner(value => !value)}>
+              <ScanLine size={21} aria-hidden="true" />
+              <span>{showScanner ? "Close scanner" : "Scan barcode"}</span>
+            </button>
+          </div>
+          <div id="sale-scan-area" ref={scanPanel} hidden={!showScanner}
+            onKeyDown={event => {
+              if (event.key === "Escape") {
+                setShowScanner(false);
+                scanButton.current?.focus();
+              }
+            }}>
+            <SaleBarcodeLookup
+              key={`${business.id}:${activeBranchId}`}
+              products={products} businessId={business.id} branchId={activeBranchId}
+              loading={inventoryLoading} error={inventoryError} disabled={saleSaving}
+              cart={cart} onAdd={addToCart}
+            />
+          </div>
+          <div className="sale-product-toolbar">
             <select
+              aria-label="Product category"
               value={category}
               onChange={(event) => {
                 setCategory(event.target.value);
@@ -901,6 +947,16 @@ export default function NewSalePage() {
                 <option key={item}>{item}</option>
               ))}
             </select>
+            {isRetail && (
+              <div className="sf-view-switch" role="group" aria-label="Catalogue layout">
+                <button type="button" aria-pressed={compactGrid} title="Product grid" aria-label="Product grid" onClick={() => setGrouped(false)}>
+                  <LayoutGrid size={18} aria-hidden="true" />
+                </button>
+                <button type="button" aria-pressed={!compactGrid} title="Group by brand or model" aria-label="Group by brand or model" onClick={() => setGrouped(true)}>
+                  <ListTree size={18} aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
 
           {isBeautySale && !inventoryLoading && !inventoryError && activeBranchId && (
@@ -918,7 +974,7 @@ export default function NewSalePage() {
             </div>
           )}
 
-          <div className="sale-product-catalog">
+          <div className={compactGrid ? "sale-product-catalog sf-product-grid" : "sale-product-catalog"}>
             {!productSections.length ? (
               <div className="sale-product-catalog-empty">
                 <Search size={24} />
@@ -959,7 +1015,7 @@ export default function NewSalePage() {
                       className="sale-product-variant-group"
                       key={group.key}
                     >
-                      {group.showHeading ? (
+                      {group.showHeading && !compactGrid ? (
                         <div className="sale-product-variant-heading">
                           <div>
                             <span>{group.headingLabel || "Group"}</span>
@@ -977,6 +1033,8 @@ export default function NewSalePage() {
                           const variantSummary =
                             productVariantSummary(product, business.type);
                           const reason = isBeautySale ? beautySaleReason(product) : "";
+                          const stock = product.availableStock ?? product.stock;
+                          const low = Number(stock) <= Number(product.lowStockLevel ?? 0);
                           const unavailable = Boolean(reason) ||
                             (isBeautySale && (inventoryLoading || Boolean(inventoryError)));
 
@@ -995,6 +1053,7 @@ export default function NewSalePage() {
                                   "product-generic"
                                 }`}
                               >
+                                <Package className="sf-product-placeholder" size={36} strokeWidth={1.4} aria-hidden="true" />
                                 {product.imageUrl ? <ProductPhotoThumbnail key={product.id + product.imageUrl} product={product} /> : null}
                                 {product.designCode ? (
                                   <b>{product.designCode}</b>
@@ -1003,21 +1062,23 @@ export default function NewSalePage() {
 
                               <div>
                                 <strong>{product.name}</strong>
+                                {compactGrid && group.showHeading && group.label && group.label !== product.name && (
+                                  <span className="sf-product-group">{group.label}</span>
+                                )}
                                 {isBeautySale && product.sku && (
                                   <small className="beauty-sale-sku">{product.sku}</small>
                                 )}
                                 {variantSummary ? (
                                   <span>{variantSummary}</span>
                                 ) : null}
-                                <span>
-                                  {product.availableStock ??
-                                    product.stock}{" "}
-                                  {product.unit}(s)
+                                <span className={low ? "sf-stock sf-stock-low" : "sf-stock"}>
+                                  {stock} {product.unit}(s)
                                 </span>
                               </div>
 
                               <b>
                                 {formatCurrency(product.sellingPrice)}
+                                {!reason && <Plus size={18} aria-hidden="true" />}
                               </b>
                               {reason && <small className="beauty-sale-reason">{reason}</small>}
                             </button>
@@ -1032,14 +1093,21 @@ export default function NewSalePage() {
               ))
             )}
           </div>
+          {cart.length > 0 && (
+            <button type="button" className="sf-view-sale" onClick={() => focusPanel(basket)}>
+              <ShoppingBag size={20} aria-hidden="true" /> View sale
+              <span>{cart.length}</span>
+              <strong>{formatCurrency(total)}</strong>
+            </button>
+          )}
         </div>
 
-        <aside className="sale-cart-panel">
+        <aside className="sale-cart-panel" ref={basket} tabIndex={-1} aria-label="Current sale">
           <div className="sale-cart-heading">
-            <div>
-              <span>Current sale</span>
-              <h2>{cart.length} item type(s)</h2>
-            </div>
+            <h2>Current sale <span aria-label={cart.length + " product lines"}>{cart.length}</span></h2>
+            <button type="button" className="sf-to-products" onClick={() => focusPanel(cataloguePanel)}>
+              <ArrowUp size={16} aria-hidden="true" /> Products
+            </button>
             <button
               type="button"
               onClick={clearCart}
@@ -1050,9 +1118,10 @@ export default function NewSalePage() {
           </div>
 
           <div className="sale-customer-select">
-            <label>Customer</label>
+            <label htmlFor="sf-sale-customer">Customer</label>
             <div>
               <select
+                id="sf-sale-customer"
                 value={customerId}
                 onChange={(event) => {
                   resetCheckoutKey();
@@ -1099,6 +1168,7 @@ export default function NewSalePage() {
                     </div>
                     <button
                       type="button"
+                      aria-label={"Remove " + item.name}
                       onClick={() => removeItem(item.productId)}
                       disabled={saleSaving}
                     >
@@ -1109,6 +1179,7 @@ export default function NewSalePage() {
                     <div className="quantity-control">
                       <button
                         type="button"
+                        aria-label={"Decrease " + item.name}
                         onClick={() =>
                           updateQuantity(
                             item.productId,
@@ -1121,6 +1192,7 @@ export default function NewSalePage() {
                       </button>
                       <input
                         type="number"
+                        aria-label={"Quantity for " + item.name}
                         min="1"
                         max={item.stock}
                         value={item.quantity}
@@ -1134,6 +1206,7 @@ export default function NewSalePage() {
                       />
                       <button
                         type="button"
+                        aria-label={"Increase " + item.name}
                         onClick={() =>
                           updateQuantity(
                             item.productId,
@@ -1151,6 +1224,7 @@ export default function NewSalePage() {
                         type="number"
                         min="0"
                         step="0.01"
+                        aria-label={"Unit price for " + item.name}
                         value={item.unitPrice}
                         onChange={(event) =>
                           updatePrice(
@@ -1200,14 +1274,15 @@ export default function NewSalePage() {
               </div>
             </div>
 
-            <div className="payment-method-grid">
+            <div className="payment-method-grid" role="group" aria-label="Payment method">
               {[
-                ["cash", "Cash"],
-                ["mobile_money", "Mobile Money"],
-                ["credit", "Credit / part payment"],
-              ].map(([value, label]) => (
+                ["cash", "Cash", Banknote],
+                ["mobile_money", "Mobile Money", Smartphone],
+                ["credit", "Credit / part payment", CreditCard],
+              ].map(([value, label, Icon]) => (
                 <button
                   type="button"
+                  aria-pressed={paymentMethod === value}
                   className={
                     paymentMethod === value
                       ? "payment-method-active"
@@ -1220,6 +1295,7 @@ export default function NewSalePage() {
                     (value === "mobile_money" && Boolean(pendingMobileMoneySale))
                   }
                 >
+                  <Icon size={19} aria-hidden="true" />
                   {label}
                 </button>
               ))}

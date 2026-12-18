@@ -493,3 +493,165 @@
 /* StockFlow: inventory health below stock list. */
 .dashboard-page .dashboard-content-grid.dashboard-bottom-grid { grid-template-columns: minmax(0, 1fr); }
 .dashboard-page .dashboard-bottom-grid > .inventory-health-card { width: min(100%, 520px); box-sizing: border-box; }
+
+
+/* STOCKFLOW_DASHBOARD_SIDEBAR_1_BEGIN */
+/* StockFlow • Dashboard and business navigation. Display only. */
+@media screen {
+  /* Retain StockFlow's original sidebar width, drawer breakpoint and route order. */
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar { --sf-sea:#0c382e; background:var(--sf-sea); border-right:0; box-shadow:none; overflow-y:auto; scroll-padding:10px; scrollbar-width:thin; scrollbar-color:#69988b var(--sf-sea); }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-brand-row { min-height:72px; padding:0 20px; flex-shrink:0; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .app-brand { font-size:1.36rem; font-weight:800; color:white; letter-spacing:-.04em; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .app-brand strong { color:#a2f0c9; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .app-brand-mark { width:34px; height:34px; font-size:1.24rem; border-radius:10px; background:#a2f0c9; color:#0c382e; box-shadow:none; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-close-button { width:40px; min-height:42px; padding:9px; border-radius:8px; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-switcher { min-width:0; grid-template-columns:minmax(0,1fr); gap:8px; margin:14px 12px 3px; padding:12px; flex:none; background:#18493c; border:1px solid #386155; border-radius:13px; box-shadow:none; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-switcher-heading { gap:9px; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-switcher-heading > div > span { color:#c6e3d9; font-size:.72rem; letter-spacing:.07em; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-switcher-heading small { margin:1px 0 2px; color:white; font-size:.85rem; font-weight:600; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-select-label select { min-height:42px; font-size:.87rem; background-color:#0e392f !important; border-color:#457364; color:#fff; font-weight:600; text-overflow:ellipsis; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-card p { margin:0; padding-top:5px; font-size:.8rem; line-height:1.45; color:#badacf; overflow-wrap:anywhere; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-card p strong { display:inline; margin:0; white-space:normal; color:#f0fff6; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-nav { flex:1 0 126px; align-content:start; min-height:126px; padding:0 12px 12px; scrollbar-color:#537f71 transparent; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-business-navigation { min-width:0; gap:2px; grid-template-columns:minmax(0,1fr); }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-group-title { margin:16px 11px 6px; color:#adcfc2; font-size:.74rem; letter-spacing:.09em; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-link, #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-logout { min-height:44px; gap:12px; font:550 .91rem/1.3 var(--font-body); padding:9px 12px; color:#e3f2ed; border-radius:9px; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-link svg { color:#abd4c4; flex-shrink:0; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-link:hover, #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-logout:hover, #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-close-button:hover { color:white; background:#215145; transform:none; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-link-active { color:#103e30 !important; background:#a2f0c9 !important; box-shadow:none; font-weight:750; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-link-active svg { color:inherit; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-logout { flex:none; margin:6px 12px max(10px,env(safe-area-inset-bottom)); }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar :is(a,button,select):focus-visible { outline:3px solid #f6d78f; outline-offset:-3px; }
+
+  /* Use the two existing header elements as a single row at desktop widths. */
+  #root .dashboard-page { --sf-accent:#087456; --sf-ink:#123c30; --sf-edge:#dbe7e1; --sf-muted:#50675f;
+       grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:20px; max-width:1560px; margin-inline:auto; }
+  #root .dashboard-page > * { min-width:0; grid-column:1 / -1; }
+  #root .dashboard-page > .page-header { grid-column:1; padding:0; background:transparent; border:0; box-shadow:none; overflow-wrap:anywhere; }
+  #root .dashboard-page > .page-header > div { min-width:0; }
+  #root .dashboard-page .page-eyebrow { margin:0 0 5px; color:#126449; font-size:.76rem; letter-spacing:.11em; }
+  #root .dashboard-page .page-header h1 { font-size:clamp(1.5rem,2.25vw,2rem); letter-spacing:-.04em; line-height:1.2; }
+  #root .dashboard-page .page-header p { margin:6px 0 0; color:var(--sf-muted); font-size:.91rem; font-weight:450; }
+  #root .dashboard-page > .page-header-actions { grid-column:2; }
+  #root .dashboard-page .page-header-actions .app-button { padding:12px 18px; min-height:48px; background:var(--sf-accent); color:white; border:0; box-shadow:0 2px 3px #154d3420; font-size:.96rem; border-radius:11px; }
+  #root .dashboard-page .page-header-actions .app-button:hover { background:#075840; }
+  #root .dashboard-page a:focus-visible { outline:3px solid #be6908; outline-offset:1px; }
+  #root .dashboard-page .stats-grid-four { grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; align-items:stretch; }
+  #root .dashboard-page .stat-card, #root .dashboard-page .panel-card { min-width:0; background:white; border:1px solid var(--sf-edge); box-shadow:0 2px 4px #123c3008; border-radius:15px; }
+  #root .dashboard-page .stat-card { isolation:isolate; padding:18px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 8px; align-items:center; align-content:start; transition:none; }
+  #root .dashboard-page .stat-card::before, #root .dashboard-page .stat-card::after { content:none; }
+  #root .dashboard-page .stat-card:hover { transform:none; box-shadow:0 2px 4px #123c3008; }
+  #root .dashboard-page .stat-card-icon { width:36px; height:36px; border:0; border-radius:10px; box-shadow:none; grid-column:2; grid-row:1; }
+  #root .dashboard-page .stat-card-content { display:contents; }
+  #root .dashboard-page .stat-card-content span { grid-column:1; grid-row:1; font:650 .94rem/1.3 var(--font-body); color:#354f46; }
+  #root .dashboard-page .stat-card-content strong { grid-column:1/-1; margin:1px 0; font:800 clamp(1.4rem,2.1vw,1.88rem)/1.2 var(--font-display); color:var(--sf-ink); letter-spacing:-.035em; }
+  #root .dashboard-page .stat-card-content small { grid-column:1/-1; margin:0; font:.84rem/1.45 var(--font-body); color:var(--sf-muted); }
+  #root .dashboard-page .stat-card-content > * { min-width:0; overflow-wrap:anywhere; white-space:normal; }
+  #root .dashboard-page .stat-card:first-child { background:#0c5944; border-color:#0c5944; }
+  #root .dashboard-page .stat-card:first-child::after { content:""; position:absolute; inset:auto -4rem -5.6rem auto; z-index:-1; width:12rem; height:12rem; border-radius:50%; background:repeating-radial-gradient(circle,transparent 0 12px,#afffdb27 13px 14px); }
+  #root .dashboard-page .stat-card:first-child .stat-card-icon { background:#ffffff1a; color:#aff8d1; }
+  #root .dashboard-page .stat-card:first-child .stat-card-content > * { color:white; }
+  #root .dashboard-page .stat-card:first-child .stat-card-content small { color:#caecdd; }
+  #root .dashboard-page .stat-card-icon-blue { background:#e5f1ff; color:#2c60a0; }
+  #root .dashboard-page .stat-card-icon-amber { background:#fff1d9; color:#975408; }
+  #root .dashboard-page .stat-card-icon-purple { background:#f2edff; color:#6a4aa1; }
+  #root .dashboard-page .dashboard-alert-card { background:#fff8e8; padding:14px 18px; box-shadow:none; border-color:#f0dbae; gap:13px; border-radius:13px; overflow-wrap:anywhere; }
+  #root .dashboard-page .dashboard-alert-card strong { font-size:.96rem; color:#70400d; }
+  #root .dashboard-page .dashboard-alert-card p { margin-top:2px; font-size:.88rem; color:#795120; line-height:1.5; max-height:8em; overflow-y:auto; }
+  #root .dashboard-page .dashboard-alert-icon { background:#ffebbf; color:#915200; border-radius:50%; }
+  #root .dashboard-page .dashboard-alert-card a { background:white; border:1px solid #ead1a0; min-height:40px; padding:8px 13px; font-size:.88rem; color:#794602; }
+  #root .dashboard-page .dashboard-content-grid { grid-template-columns:minmax(0,1fr) minmax(306px,30%); gap:18px; align-items:start; }
+  #root .dashboard-page .dashboard-content-grid.dashboard-bottom-grid { grid-template-columns:minmax(0,1.35fr) minmax(345px,1fr); }
+  #root .dashboard-page .inventory-health-card { width:100%; }
+  #root .dashboard-page .panel-card-header { padding:16px 20px; gap:10px; background:white; border-color:#e7efea; flex-wrap:wrap; }
+  #root .dashboard-page .panel-card-header span { color:var(--sf-muted); font-size:.74rem; line-height:1.35; letter-spacing:.09em; }
+  #root .dashboard-page .panel-card-header h2 { font-size:1.22rem; line-height:1.3; margin:3px 0 0; }
+  #root .dashboard-page .panel-card-header a { padding:9px 10px; font-size:.88rem; color:#086448; background:#edf8f3; }
+  #root .dashboard-page .panel-card-header a:hover, #root .dashboard-page .quick-action-list a:hover { background:#e7f6ef; }
+  #root .dashboard-page .dashboard-sales-panel .data-table { width:100%; min-width:640px; table-layout:fixed; }
+  #root .dashboard-page .data-table th { font-size:.75rem; padding:11px 8px; background:#f4f8f6; letter-spacing:.05em; }
+  #root .dashboard-page .data-table td { font-size:.875rem; line-height:1.45; border-color:#e9efec; padding:12px 8px; color:#354e46; }
+  #root .dashboard-page .data-table th:nth-child(1) { width:24%; }
+  #root .dashboard-page .data-table th:nth-child(2) { width:22%; }
+  #root .dashboard-page .data-table th:nth-child(3) { width:16%; }
+  #root .dashboard-page .data-table th:nth-child(4) { width:18%; }
+  #root .dashboard-page .data-table th:nth-child(5) { width:20%; }
+  #root .dashboard-page .data-table :is(td,th):first-child { padding-left:18px; }
+  #root .dashboard-page .data-table :is(td,th):last-child { padding-right:16px; }
+  #root .dashboard-page .dashboard-sales-panel .data-table :is(td,td>strong,td>small), #root .dashboard-page .stock-value-list > div > div :is(strong,small), #root .dashboard-page .stock-value-list b { white-space:normal; overflow-wrap:anywhere; overflow:visible; text-overflow:clip; }
+  #root .dashboard-page .data-table td > small { color:var(--sf-muted); font-size:.78rem; font-weight:500 !important; margin-top:2px; }
+  #root .dashboard-page .data-table td strong { font-size:.89rem; }
+  #root .dashboard-page .data-table td:nth-child(4) strong { color:var(--sf-ink); font-size:.94rem; }
+  #root .dashboard-page .data-table td:is(:nth-child(2),:nth-child(3)) { font-weight:500 !important; }
+  #root .dashboard-page .data-table .status-badge { width:fit-content; min-width:0; white-space:normal; overflow-wrap:anywhere; line-height:1.3; font-size:.78rem; border-radius:9px; padding:5px 9px; }
+  #root .dashboard-page .data-table .status-badge-warning { background:#fff4df !important; color:#854706 !important; border-color:#efdaa9 !important; }
+  #root .dashboard-page .quick-action-list { padding:5px 10px 9px; gap:2px; }
+  #root .dashboard-page .quick-action-list > a { grid-template-columns:auto minmax(0,1fr) auto; padding:14px 10px; gap:12px; border:0; min-height:78px; overflow-wrap:anywhere; }
+  #root .dashboard-page .quick-action-list > a > span { width:40px; height:40px; border-radius:11px; background:#e5f6ee; color:var(--sf-accent); }
+  #root .dashboard-page .quick-action-list > a:nth-child(2) > span { background:#f1ecfc; color:#6945aa; }
+  #root .dashboard-page .quick-action-list > a:nth-child(3) > span { background:#fff2d9; color:#915919; }
+  #root .dashboard-page .quick-action-list > a:nth-child(4) > span { background:#e7f1ff; color:#336a9b; }
+  #root .dashboard-page .quick-action-list strong, #root .dashboard-page .stock-value-list strong, #root .dashboard-page .stock-value-list b { font-size:.92rem; }
+  #root .dashboard-page .quick-action-list small, #root .dashboard-page .stock-value-list small { font-size:.83rem; color:var(--sf-muted); }
+  #root .dashboard-page .stock-value-list > div { grid-template-columns:auto minmax(0,1fr) minmax(0,max-content); }
+  #root .dashboard-page .inventory-health-chart { padding:22px; gap:22px; }
+  #root .dashboard-page .health-donut { align-content:center; gap:3px; box-shadow:none; background:conic-gradient(var(--sf-accent) var(--health-value),#e5efeb 0); }
+  #root .dashboard-page .health-donut span { font-size:1.38rem; color:var(--sf-ink); }
+  #root .dashboard-page .health-donut small { color:var(--sf-muted); }
+  #root .dashboard-page .health-legend :is(span,strong) { font-size:.88rem; }
+}
+
+@media screen and (max-width:1280px) {
+  #root .dashboard-page .dashboard-content-grid { grid-template-columns:minmax(0,1fr); }
+  #root .dashboard-page .quick-action-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #root .dashboard-page .stat-card { padding:15px; }
+}
+@media screen and (min-width:1021px) and (max-width:1140px), screen and (max-width:860px) {
+  #root .dashboard-page .stats-grid-four { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #root .dashboard-page .dashboard-content-grid.dashboard-bottom-grid { grid-template-columns:minmax(0,1fr); }
+}
+@media screen and (max-width:700px) {
+  #root .dashboard-page { grid-template-columns:minmax(0,1fr); gap:14px; }
+  #root .dashboard-page > .page-header-actions { grid-column:1; }
+  #root .dashboard-page .page-header-actions .app-button { width:100%; }
+  #root .dashboard-page .page-header h1 { font-size:1.5rem; }
+  #root .dashboard-page .page-header p { font-size:.875rem; }
+  #root .dashboard-page .stats-grid-four { gap:10px; }
+  #root .dashboard-page .stat-card { padding:13px; gap:5px; align-content:start; }
+  #root .dashboard-page .stat-card-icon { grid-area:1/1/2/3; width:30px; height:30px; border-radius:9px; }
+  #root .dashboard-page .stat-card-icon svg { width:18px; height:18px; }
+  #root .dashboard-page .stat-card-content span { grid-area:2/1/3/3; font-size:.86rem; margin-top:4px; }
+  #root .dashboard-page .stat-card-content strong { font-size:1.36rem; }
+  #root .dashboard-page .stat-card-content small { font-size:.8rem; }
+  #root .dashboard-page .dashboard-alert-card { padding:13px; gap:10px; grid-template-columns:auto minmax(0,1fr); }
+  #root .dashboard-page .dashboard-alert-card a { grid-column:1/-1; min-height:44px; justify-content:center; }
+  #root .dashboard-page .dashboard-alert-icon { width:34px; height:34px; }
+  #root .dashboard-page .quick-action-list { grid-template-columns:minmax(0,1fr); }
+  #root .dashboard-page .panel-card-header { padding:14px 15px; }
+  #root .dashboard-page .panel-card-header h2 { font-size:1.1rem; }
+  #root .dashboard-page .panel-card-header a { padding:10px 8px; }
+  /* Reflow the same rows. Keep all five cells and the accessible table header. */
+  #root .dashboard-page .dashboard-sales-panel .data-table, #root .dashboard-page .dashboard-sales-panel tbody { display:block; width:100%; min-width:0; }
+  #root .dashboard-page .data-table thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
+  #root .dashboard-page .dashboard-sales-panel .sticky-table-frozen-header { display:none; }
+  #root .dashboard-page .dashboard-sales-panel tbody tr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; padding:14px 15px; gap:4px 12px; border-top:1px solid #eaf0ed; }
+  #root .dashboard-page .dashboard-sales-panel tbody tr td { padding:0; border:0; text-align:left; }
+  #root .dashboard-page .dashboard-sales-panel .data-table tbody tr td:first-child { grid-area:1/1/3/2; padding:0; }
+  #root .dashboard-page .data-table td:nth-child(2) { grid-area:3/1; font-size:.86rem; }
+  #root .dashboard-page .dashboard-sales-panel .data-table td:nth-child(3) { grid-area:3/2; text-align:right; font-size:.81rem; }
+  #root .dashboard-page .dashboard-sales-panel .data-table td:nth-child(4) { grid-area:1/2; text-align:right; padding:0; }
+  #root .dashboard-page .dashboard-sales-panel .data-table tbody tr td:nth-child(5) { grid-area:2/2; text-align:right; padding:0; }
+  #root .dashboard-page .data-table td[colspan]:only-child { grid-column:1/-1; }
+  #root .dashboard-page .inventory-health-chart { grid-template-columns:minmax(0,1fr); justify-items:center; gap:16px; }
+  #root .dashboard-page .health-legend { width:100%; }
+  #root .dashboard-page .stock-value-list { padding:6px 14px 8px; }
+  #root .dashboard-page .stock-value-list > div { grid-template-columns:34px minmax(0,1fr) minmax(0,max-content); }
+}
+@media screen and (max-width:355px) {
+  #root .dashboard-page .stats-grid-four { grid-template-columns:minmax(0,1fr); }
+}
+@media screen and (max-height:600px) {
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar > .sidebar-nav { flex:1 0 auto; overflow:visible; }
+  #root .app-shell:not(.platform-admin-shell) > .app-sidebar .sidebar-brand-row { min-height:56px; }
+}
+/* STOCKFLOW_DASHBOARD_SIDEBAR_1_END */

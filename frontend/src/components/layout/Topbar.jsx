@@ -1,9 +1,10 @@
 import NotificationBell from "../notifications/NotificationBell";
-import { Menu, Search } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { History, MapPin, Menu, Search } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 import { useAuth } from "../../context/AuthContext";
 import { useStore } from "../../context/StoreContext";
+import "../../styles/stockflow-workspace.css";
 
 const titles = {
   "/app/dashboard": "Dashboard",
@@ -30,27 +31,40 @@ const titles = {
 
 export default function Topbar({ onOpenSidebar, platform = false }) {
   const { user } = useAuth();
-  const { business } = useStore();
+  const { business, branch } = useStore();
   const location = useLocation();
+  const onSale = !platform && location.pathname.replace(/\/+$/, "") === "/app/new-sale";
   const title = platform ? "StockFlow administration" : titles[location.pathname] ?? "StockFlow";
 
   return (
-    <header className="app-topbar">
+    <header className={onSale ? "app-topbar sf-sale-topbar" : "app-topbar"}>
       <div className="topbar-left">
-        <button type="button" className="topbar-menu-button" onClick={onOpenSidebar}>
+        <button type="button" className="topbar-menu-button" aria-label="Open navigation" onClick={onOpenSidebar}>
           <Menu size={22} />
         </button>
-        <div>
-          <span>{platform ? "Platform" : "Workspace"}</span>
-          <strong>{title}</strong>
-        </div>
+        {platform ? (
+          <div><span>Platform</span><strong>{title}</strong></div>
+        ) : (
+          <div className="sf-page-location">
+            <strong>{onSale ? "New sale" : title}</strong>
+            {branch?.name && (
+              <span title={branch.name}><MapPin size={15} aria-hidden="true" /><b>{branch.name}</b></span>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="topbar-actions">
-        <div className="topbar-search">
-          <Search size={18} />
-          <input type="search" placeholder="Search records..." aria-label="Search records" />
-        </div>
+        {onSale && business?.id && business.hasSystemAccess ? (
+          <Link className="sf-history-link" to="/app/sales" aria-label="Sales history">
+            <History size={18} aria-hidden="true" /><span>Sales history</span>
+          </Link>
+        ) : (
+          <div className="topbar-search">
+            <Search size={18} />
+            <input type="search" placeholder="Search records..." aria-label="Search records" />
+          </div>
+        )}
 
         {!platform && <NotificationBell className="topbar-icon-button" />}
 

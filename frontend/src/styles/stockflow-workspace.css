@@ -1,0 +1,779 @@
+/* StockFlow business workspace. The platform admin, storefront and print views keep their own styles. */
+@media screen {
+  #root .app-shell:not(.platform-admin-shell) {
+    --workspace-green: #087356;
+    --workspace-ink: #112f27;
+    --workspace-muted: #516c62;
+    --workspace-line: #d7e4de;
+    --workspace-pale: #e3f5ec;
+    --workspace-canvas: #f5f9f7;
+    --workspace-gutter: clamp(18px, 1.9vw, 32px);
+    --workspace-bar: 72px;
+    background: var(--workspace-canvas);
+  }
+  #root .app-shell:not(.platform-admin-shell) .app-main-column { min-width: 0; }
+  #root .app-shell:not(.platform-admin-shell) .app-content {
+    min-width: 0;
+    padding: var(--workspace-gutter);
+    background: var(--workspace-canvas);
+  }
+  #root .app-shell:not(.platform-admin-shell) .app-content::before { content: none; }
+  #root .app-shell:not(.platform-admin-shell) .app-topbar {
+    min-height: var(--workspace-bar);
+    padding: 8px var(--workspace-gutter);
+    gap: 16px;
+    background: #fff;
+    box-shadow: none;
+    border-bottom: 1px solid var(--workspace-line);
+  }
+  #root .app-shell:not(.platform-admin-shell) .topbar-left, #root .app-shell:not(.platform-admin-shell) .topbar-actions { min-width: 0; gap: 14px; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-actions { flex: none; }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    gap: 17px;
+  }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location strong {
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1rem, 1.55vw, 1.45rem);
+    line-height: 1.22;
+    letter-spacing: -.035em;
+    overflow-wrap: anywhere;
+    color: var(--workspace-ink);
+  }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location span {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 0 4px 16px;
+    border-left: 1px solid var(--workspace-line);
+    text-transform: none;
+    font-size: .86rem;
+    letter-spacing: normal;
+    font-weight: 600;
+    color: var(--workspace-muted);
+  }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location svg { flex: none; color: var(--workspace-green); }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location b { overflow: hidden; max-width: 16vw; text-overflow: ellipsis; white-space: nowrap; font-weight: inherit; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-avatar { background: #dbf2e6; color: #07543e; border-radius: 50%; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-user strong { max-width: 13vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .9rem; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-user span { font-size: .8rem; color: var(--workspace-muted); }
+  #root .app-shell:not(.platform-admin-shell) .topbar-search { width: min(230px, 20vw); }
+  #root .app-shell:not(.platform-admin-shell) .topbar-search input { border-radius: 10px; font-size: .9rem; }
+  #root .app-shell:not(.platform-admin-shell) .sf-history-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 18px 7px 0;
+    border-right: 1px solid var(--workspace-line);
+    font-weight: 550;
+    font-size: .92rem;
+    color: var(--workspace-ink);
+  }
+  #root .app-shell:not(.platform-admin-shell) .sf-history-link:hover { color: var(--workspace-green); text-decoration: underline; }
+  #root .app-shell:not(.platform-admin-shell) .app-content > .page-stack:not(.dashboard-page, .team-page) > .page-header {
+    min-width: 0;
+    padding: 0;
+    box-shadow: none;
+    background: transparent;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  #root .app-shell:not(.platform-admin-shell) .app-content > .page-stack:not(.dashboard-page, .team-page) > .page-header h1 {
+    font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+    line-height: 1.2;
+    letter-spacing: -.035em;
+    margin: 4px 0;
+  }
+  #root .app-shell:not(.platform-admin-shell) .page-stack > .page-header p { margin: 5px 0 0; max-width: 72ch; font-size: .92rem; color: var(--workspace-muted); font-weight: 450; }
+  #root .app-shell:not(.platform-admin-shell) .page-stack > .page-header .page-eyebrow { font-size: .75rem; color: #106449; }
+  #root .app-shell:not(.platform-admin-shell) .page-stack > .page-header-actions .app-button-primary,
+  #root .app-shell:not(.platform-admin-shell) .sale-payment-area > .app-button-primary {
+    background: var(--workspace-green);
+    color: #fff;
+    border: 0;
+    min-height: 46px;
+    padding: 10px 17px;
+    box-shadow: 0 2px 3px #103d3014;
+    font-size: .94rem;
+    border-radius: 10px;
+  }
+  #root .app-shell:not(.platform-admin-shell) .page-stack > .page-header-actions .app-button-primary:hover:not(:disabled),
+  #root .app-shell:not(.platform-admin-shell) .sale-payment-area > .app-button-primary:hover:not(:disabled) { background: #06523e; transform: none; }
+  #root .app-shell:not(.platform-admin-shell) .app-content > .page-stack:not(.dashboard-page, .team-page) > .panel-card:not(.report-insight-card) {
+    background: white;
+    border-radius: 15px;
+    border-color: var(--workspace-line);
+    box-shadow: 0 2px 4px #173c2e07;
+  }
+  #root .app-shell:not(.platform-admin-shell) :is(.sale-page-stack, .stockflow-inventory-page, .app-topbar) :is(button,a,input,select):focus-visible {
+    outline: 3px solid #bb700e;
+    outline-offset: 1px;
+  }
+
+  /* Product lists use the same heading and action row as the dashboard. */
+  #root :is(.products-control-page, .retail-inventory-page) {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 18px;
+  }
+  #root :is(.products-control-page, .retail-inventory-page) > * { min-width: 0; grid-column: 1 / -1; }
+  #root :is(.products-control-page, .retail-inventory-page) > .page-header { grid-column: 1; }
+  #root :is(.products-control-page, .retail-inventory-page) > .page-header-actions { grid-column: 2; }
+  #root :is(.products-control-page, .retail-inventory-page) > .retail-inventory-hero { display: none; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) { gap: 14px; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    background: white;
+    border: 1px solid var(--workspace-line);
+    border-radius: 14px;
+    box-shadow: 0 2px 4px #173c2e07;
+  }
+  #root :is(.products-control-page, .retail-inventory-page) .inventory-summary-row article::after, #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-panel::before { content: none; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article > span {
+    flex: 0 0 42px;
+    height: 42px;
+    background: var(--workspace-pale);
+    color: var(--workspace-green);
+    box-shadow: none;
+    border-radius: 12px;
+  }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article:nth-child(2) > span { background: #e9f1fb; color: #295d91; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article:nth-child(3) > span { background: #fff1d9; color: #985106; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article > div { min-width: 0; overflow-wrap: anywhere; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article strong { font-size: 1.4rem; line-height: 1.2; color: var(--workspace-ink); }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article small { color: var(--workspace-muted); font-size: .86rem; font-weight: 500; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-panel { border: 1px solid var(--workspace-line) !important; border-radius: 15px !important; box-shadow: 0 2px 4px #173c2e07 !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar { min-width: 0; padding: 16px !important; gap: 12px !important; background: white; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(.table-search, .table-filter-group, .stockflow-inventory-filters, .stockflow-inventory-search-row) { min-width: 0; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(input, select) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid #cbded5;
+    border-radius: 10px;
+    background-color: #fff;
+    color: var(--workspace-ink);
+    font-size: .9rem;
+    font-weight: 500;
+  }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-search { width: 100%; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-search input { padding-left: 40px; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-search input::placeholder { color: #5b7269; font-weight: 450; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-filter-group { display: flex; gap: 9px; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-filter-group select { width: clamp(126px, 12vw, 182px); }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .stockflow-inventory-result-group { flex-wrap: wrap; font-size: .83rem; color: var(--workspace-muted); }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table tbody tr:hover { background: #eff9f4; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table :is(th, td) { overflow-wrap: anywhere; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table td .badge.is-low { background: #fff1ef !important; color: #a72d23 !important; border-color: #f1b8b2 !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table td .badge.is-inactive { background: #f1f4f2 !important; color: #53645c !important; border-color: #d1ddd6 !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .retail-inventory-pagination { flex-wrap: wrap; gap: 10px; background: #fff; }
+  #root :is(.products-control-page, .retail-inventory-page) .retail-inventory-pagination > div { display: flex; flex-wrap: wrap; }
+  #root :is(.products-control-page, .retail-inventory-page) .retail-inventory-pagination :is(button,select) { min-height: 38px; color: var(--workspace-ink); }
+
+  /* Screen-only product forms. Keep every field, validation message and button. */
+  body > .modal-backdrop .modal-card:has(.retail-product-form) .modal-header {
+    padding: 17px 21px;
+    background: white;
+  }
+  body > .modal-backdrop .modal-card:has(.retail-product-form) .modal-header p {
+    font-size: .88rem;
+    line-height: 1.4;
+    margin-top: 5px;
+  }
+  .modal-body .retail-product-form .form-section-heading {
+    color: #07543e;
+    border-bottom: 1px solid #dde8e1;
+    padding-block: 10px;
+  }
+  .modal-body .retail-product-form :is(input:not([type="checkbox"],[type="radio"]),select) { min-width: 0; min-height: 44px; border-radius: 9px; }
+}
+@media screen and (min-width: 901px) {
+  #root :is(.products-control-page, .retail-inventory-page) .products-table th, #root :is(.products-control-page, .retail-inventory-page) .retail-inventory-table th { background: #eef6f2; padding: 13px 10px !important; font-size: .75rem !important; letter-spacing: .055em; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.products-table, .retail-inventory-table) td { padding: 13px 10px !important; font-size: .88rem !important; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.products-table, .retail-inventory-table) td small { font-size: .8rem; color: var(--workspace-muted); }
+}
+@media screen and (max-width: 1160px) {
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar { grid-template-columns: minmax(0, 1fr); }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-filter-group select { width: 100%; flex: 1 1 0; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-summary { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  #root .app-shell:not(.platform-admin-shell) .topbar-user > div:last-child { display: none; }
+}
+@media screen and (max-width: 800px) {
+  #root .app-shell:not(.platform-admin-shell) { --workspace-gutter: 14px; --workspace-bar: 66px; }
+  #root .app-shell:not(.platform-admin-shell) .app-topbar { gap: 9px; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-left, #root .app-shell:not(.platform-admin-shell) .topbar-actions { gap: 8px; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-menu-button { padding: 9px; margin-left: -8px; }
+  #root .app-shell:not(.platform-admin-shell) .topbar-search, #root .app-shell:not(.platform-admin-shell) .sf-history-link span { display: none; }
+  #root .app-shell:not(.platform-admin-shell) .sf-history-link { border: none; padding: 9px; }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location { flex-direction: column; gap: 2px; align-items: flex-start; }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location span { max-width: 100%; border: 0; padding: 0; font-size: .77rem; }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location b { max-width: 37vw; }
+  #root .app-shell:not(.platform-admin-shell) .sf-page-location strong { font-size: 1.05rem; }
+  #root :is(.products-control-page, .retail-inventory-page) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #root :is(.products-control-page, .retail-inventory-page) > .page-header-actions { grid-column: 1; }
+  #root :is(.products-control-page, .retail-inventory-page) > .page-header-actions .app-button { width: 100%; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) { gap: 9px; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.stockflow-inventory-summary, .inventory-summary-row) article { gap: 9px; padding: 12px; }
+  #root :is(.products-control-page, .retail-inventory-page) .inventory-summary-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar { display: grid; grid-template-columns: minmax(0,1fr); padding: 12px !important; gap: 10px !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(input,select) { font-size: 1rem; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(.table-filter-group, .stockflow-inventory-filters) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(.table-filter-group, .stockflow-inventory-filters) select:only-child,
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(.table-filter-group, .stockflow-inventory-filters) select:nth-child(3) { grid-column: 1 / -1; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .stockflow-inventory-search-row { flex-wrap: wrap; }
+}
+@media screen and (max-width: 620px) {
+  #root :is(.products-control-page, .retail-inventory-page) :is(.inventory-summary-row, .stockflow-inventory-summary) article { align-items: start; flex-direction: column; padding: 12px 9px; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.inventory-summary-row, .stockflow-inventory-summary) article > span { height: 32px; width: 32px; flex-basis: 32px; border-radius: 9px; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.inventory-summary-row, .stockflow-inventory-summary) article strong { font-size: 1.18rem; }
+  #root :is(.products-control-page, .retail-inventory-page) :is(.inventory-summary-row, .stockflow-inventory-summary) article small { font-size: .79rem; }
+  body > .modal-backdrop .modal-card:has(.retail-product-form) .modal-header { padding: 14px; }
+  body > .modal-backdrop .modal-card:has(.retail-product-form) .modal-header p { font-size: .82rem; }
+  .modal-body .retail-product-form :is(input, select) { font-size: 1rem; }
+}
+
+@media screen {
+  #root :is(.products-control-page, .retail-inventory-page) > .inventory-summary-row { margin-bottom: 0; }
+  #root .app-shell:not(.platform-admin-shell) :is(.stockflow-inventory-toolbar,.sf-catalogue-search) label.table-search { background: transparent; box-shadow: none; border: 0; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .stockflow-inventory-result-group { flex-shrink: 0; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table td strong { font-size: .89rem !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table td :is(.badge,.stockflow-status-badge) { font-size: .78rem !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table td small { font-weight: 500; }
+}
+@media screen and (min-width: 1260px) {
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table .stockflow-inventory-actions { gap: 4px !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-table .stockflow-inventory-actions .stockflow-icon-action { width: 31px !important; min-width: 31px !important; }
+}
+@media screen and (max-width: 700px) {
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar .table-filter-group select { padding-left: 8px; padding-right: 5px; }
+  /* Keep the actual Products table and buttons. Present each complete row as a card. */
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page :is(.sticky-table-frozen-header,.sticky-table-scroll-bar) { display: none !important; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table,
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table thead {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody { padding: 0 12px 12px; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody tr {
+    display: grid !important;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px 10px;
+    background: white;
+    border: 1px solid var(--workspace-line);
+    border-radius: 13px;
+    padding: 13px;
+    margin-top: 12px;
+    box-shadow: 0 2px 4px #173c2e08;
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody tr > td {
+    display: block !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    text-align: left !important;
+    height: auto !important;
+    padding: 0 !important;
+    font-size: .88rem !important;
+    line-height: 1.35;
+    border: 0 !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    color: var(--workspace-ink);
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody tr > :is(td:first-child,td:last-child) { grid-column: 1 / -1; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody tr > td:first-child { border-bottom: 1px solid var(--workspace-line) !important; padding-bottom: 10px !important; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td :is(strong,small,.table-product-cell > div) {
+    max-width: none !important;
+    min-width: 0;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    overflow: visible !important;
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td .table-product-cell strong { color: var(--workspace-ink); font-size: 1rem !important; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td small { font-size: .81rem !important; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table tbody tr > td::before {
+    display: block;
+    font-size: .76rem;
+    font-weight: 500;
+    margin: 0 0 4px;
+    color: var(--workspace-muted);
+    line-height: 1.3;
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td:nth-child(2)::before { content: "Category"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td.retail-brand-variant-cell::before { content: "Brand / variant"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td.capitalize-text::before { content: "Unit"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td:nth-child(4)::before { content: "Stock"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td:nth-child(5)::before { content: "Cost price"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td:nth-child(6)::before { content: "Selling price"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table td:nth-child(7)::before { content: "Status"; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table .stockflow-inventory-actions {
+    display: grid !important;
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 6px !important;
+  }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table .stockflow-inventory-actions button span { font-size: .74rem !important; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table .stockflow-inventory-actions button { padding-inline: 1px !important; }
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-pagination { flex-wrap: wrap; }
+}
+@media screen and (max-width: 370px) {
+  #root :is(.products-control-page, .retail-inventory-page).products-control-page .products-table .stockflow-inventory-actions { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  #root :is(.products-control-page, .retail-inventory-page) .stockflow-inventory-toolbar :is(.table-filter-group,.stockflow-inventory-filters) { grid-template-columns: minmax(0,1fr); }
+}
+
+/* New Sale. The selectors below apply only to the cashier workspace. */
+@media screen {
+  #root .sale-page-stack {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1690px;
+    margin: 0 auto;
+    gap: 14px;
+  }
+  /* The visible page name is in the top bar. Keep the page heading accessible. */
+  #root .sale-page-stack > .page-header, #root .sale-page-stack .sale-customer-select > label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  #root .sale-page-stack .new-sale-layout {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) clamp(340px, 28vw, 428px);
+    gap: var(--workspace-gutter);
+    align-items: start;
+  }
+  #root .sale-page-stack :is(.sale-product-panel, .sale-cart-panel) {
+    min-width: 0;
+    scroll-margin-top: calc(var(--workspace-bar) + 14px);
+  }
+  #root .sale-page-stack .sale-product-panel.panel-card {
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    box-shadow: none;
+    border: 0;
+    border-radius: 0;
+    container: catalogue / inline-size;
+  }
+  #root .sale-page-stack .sf-catalogue-search {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 12px;
+    margin-bottom: 13px;
+  }
+  #root .sale-page-stack .sf-catalogue-search .table-search { width: auto; min-width: 0; }
+  #root .sale-page-stack .sf-catalogue-search .table-search svg { left: 15px; color: #50695f; }
+  #root .sale-page-stack .sf-catalogue-search input, #root .sale-page-stack .sf-scan-toggle {
+    height: 51px;
+    border-radius: 11px;
+    font-size: 1rem;
+  }
+  #root .sale-page-stack .sf-catalogue-search input {
+    min-width: 0;
+    width: 100%;
+    border: 1px solid #c7dad0;
+    padding: 0 12px 0 44px;
+    background: #fff;
+    color: var(--workspace-ink);
+  }
+  #root .sale-page-stack .sf-catalogue-search input::placeholder { color: #536b62; font-weight: 450; }
+  #root .sale-page-stack .sf-scan-toggle {
+    display: inline-flex;
+    gap: 9px;
+    padding: 0 17px;
+    border: 0;
+    align-items: center;
+    justify-content: center;
+    background: var(--workspace-green);
+    color: #fff;
+    font-weight: 700;
+    font-size: .93rem;
+  }
+  #root .sale-page-stack .sf-scan-toggle:is(:hover,[aria-expanded=true]) { background: #06513f; }
+  #root .sale-page-stack #sale-scan-area[hidden] { display: none; }
+  #root .sale-page-stack #sale-scan-area section {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    align-items: end;
+    gap: 6px 12px;
+    padding: 15px !important;
+    font-size: .9rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  #root .sale-page-stack #sale-scan-area section > :is(strong,p,small,div,div + button) { grid-column: 1 / -1; margin: 0 !important; }
+  #root .sale-page-stack #sale-scan-area section label { min-width: 0; font-size: .83rem; font-weight: 700; margin-top: 5px; }
+  #root .sale-page-stack #sale-scan-area input { background: #fff; padding: 8px 10px; color: var(--workspace-ink); font-size: 1rem; }
+  #root .sale-page-stack #sale-scan-area button { min-width: 0; padding: 8px 14px; background: var(--workspace-green); color: white; border-radius: 9px; font-weight: 700; }
+  #root .sale-page-stack #sale-scan-area button:disabled { opacity: .55; }
+  #root .sale-page-stack #sale-scan-area [role=status]:not(:empty) { margin-block: 6px !important; padding: 12px; border-radius: 9px; background: white; }
+  #root .sale-page-stack #sale-scan-area [role=status] p { margin: 4px 0; }
+  #root .sale-page-stack #sale-scan-area small { font-size: .8rem; color: var(--workspace-muted); }
+  #root .sale-page-stack .sale-product-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-direction: row;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--workspace-line);
+  }
+  #root .sale-page-stack .sale-product-toolbar:has(+ .beauty-sale-filters) { padding-bottom: 5px; border: 0; }
+  #root .sale-page-stack .sale-product-toolbar select {
+    width: min(100%,280px);
+    min-width: 0;
+    min-height: 42px;
+    padding-block: 7px;
+    background-color: #fff;
+    border: 1px solid var(--workspace-line);
+    color: var(--workspace-ink);
+    font-size: .91rem;
+    font-weight: 550;
+  }
+  #root .sale-page-stack .sf-view-switch { flex: none; display: flex; gap: 3px; background: white; padding: 3px; border: 1px solid var(--workspace-line); border-radius: 11px; }
+  #root .sale-page-stack .sf-view-switch button {
+    display: grid;
+    place-items: center;
+    min-width: 39px;
+    min-height: 35px;
+    color: var(--workspace-muted);
+    background: transparent;
+    border-radius: 8px;
+  }
+  #root .sale-page-stack .sf-view-switch button[aria-pressed=true] { background: var(--workspace-pale); color: #07553e; }
+  #root .sale-page-stack .beauty-sale-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    border-bottom: 1px solid #cddfd6;
+    padding: 0;
+  }
+  #root .sale-page-stack .beauty-sale-filters button {
+    position: relative;
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    background: transparent;
+    color: var(--workspace-muted);
+    padding: 4px 1px 8px;
+    font-size: .9rem;
+    font-weight: 550;
+  }
+  #root .sale-page-stack .beauty-sale-filters b {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 3px 6px;
+    font-size: .8rem;
+    margin: 0;
+    background: #e6eeea;
+  }
+  #root .sale-page-stack .beauty-sale-filters button[aria-pressed=true] { color: #056548; font-weight: 780; }
+  #root .sale-page-stack .beauty-sale-filters button[aria-pressed=true] b { background: #d8f0e4; }
+  #root .sale-page-stack .beauty-sale-filters button[aria-pressed=true]::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    height: 3px;
+    inset-inline: 0;
+    background: var(--workspace-green);
+    border-radius: 4px;
+  }
+  #root .sale-page-stack .sale-product-catalog {
+    display: grid;
+    grid-template-columns: minmax(0,1fr);
+    padding: 0;
+    gap: 20px;
+    background: transparent;
+  }
+  #root .sale-page-stack .sale-product-category-section { border: 0; box-shadow: none; overflow: visible; background: none; }
+  #root .sale-page-stack .sale-product-category-heading {
+    padding: 15px 0 11px;
+    gap: 8px;
+    flex-wrap: wrap;
+    border: 0;
+    background: none;
+  }
+  #root .sale-page-stack .sale-product-category-heading span { display: none; }
+  #root .sale-page-stack .sale-product-category-heading h2 { color: var(--workspace-ink); font-size: 1rem; font-weight: 740; margin: 0; }
+  #root .sale-page-stack .sale-product-category-heading > strong { font-size: .84rem; margin: 0; padding: 0; color: var(--workspace-muted); background: none; font-weight: 500; }
+  #root .sale-page-stack .sale-product-variant-group { padding: 0; }
+  #root .sale-page-stack .sale-product-variant-group + .sale-product-variant-group { margin-top: 16px; padding-top: 14px; }
+  #root .sale-page-stack .sale-product-variant-heading { flex-wrap: wrap; }
+  #root .sale-page-stack .sale-product-variant-heading > div { flex-wrap: wrap; overflow-wrap: anywhere; }
+  #root .sale-page-stack .sale-product-variant-heading strong { font-size: .96rem; color: var(--workspace-ink); }
+  /* Changing the layout keeps each existing card, order and stock guard in place. */
+  #root .sale-page-stack .pos-product-grid, #root .sale-page-stack .sf-product-grid .sale-product-category-section {
+    display: grid;
+    align-items: stretch;
+    gap: 14px;
+    grid-auto-rows: auto;
+    grid-template-columns: repeat(auto-fill,minmax(min(100%,185px),1fr));
+  }
+  #root .sale-page-stack .sf-product-grid .sale-product-category-heading { grid-column: 1 / -1; padding-bottom: 0; }
+  #root .sale-page-stack .sf-product-grid :is(.sale-product-variant-group,.pos-product-grid) { display: contents; }
+  #root .sale-page-stack .sf-photo-product { display: flex; flex-direction: column; min-width: 0; }
+  #root .sale-page-stack .sf-photo-product > .pos-product-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    height: auto;
+    min-width: 0;
+    width: 100%;
+    padding: 10px;
+    border-radius: 14px;
+    border: 1px solid var(--workspace-line);
+    background: white;
+    box-shadow: 0 2px 3px #244e3708;
+    overflow-wrap: anywhere;
+    text-align: left;
+    transition: box-shadow 150ms ease, border-color 150ms ease;
+  }
+  #root .sale-page-stack .sf-photo-product > .pos-product-card:hover:not(:disabled) {
+    border-color: #6eb398;
+    box-shadow: 0 3px 9px #204e3812;
+    transform: none;
+  }
+  #root .sale-page-stack .pos-product-card > .pos-product-image {
+    width: 100%;
+    display: grid;
+    position: relative;
+    height: clamp(96px, 10vw, 144px);
+    margin: 0;
+    border-radius: 9px;
+    color: #628779;
+    isolation: isolate;
+    background-color: #e2f0e8;
+    box-shadow: inset 0 0 0 1px #0c382e08;
+  }
+  #root .sale-page-stack .pos-product-card .pos-product-image.product-generic { background: linear-gradient(145deg, #eff7f4, #e2f0e8); }
+  #root .sale-page-stack .pos-product-card .pos-product-image img {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+    background: white;
+  }
+  #root .sale-page-stack .pos-product-card .pos-product-image:has(img) .sf-product-placeholder { visibility: hidden; }
+  #root .sale-page-stack .pos-product-card .pos-product-image b {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    max-width: calc(100% - 12px);
+    z-index: 2;
+    font-size: .8rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  #root .sale-page-stack .sf-photo-product > .sf-photo-trigger {
+    inset: 15px 15px auto auto;
+    background: #fffffff5;
+    margin: 0;
+    border: 1px solid #d0dfd7;
+    border-radius: 9px;
+    color: #15583f;
+  }
+  #root .sale-page-stack .sf-photo-product .sf-photo-saved { position: static; display: block; padding: 3px; }
+  #root .sale-page-stack .pos-product-card > div:not(.pos-product-image) {
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    padding-inline: 2px;
+  }
+  #root .sale-page-stack .pos-product-card > div:not(.pos-product-image) strong {
+    display: block;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.28;
+    letter-spacing: -.015em;
+    white-space: normal;
+    overflow: visible;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    color: var(--workspace-ink);
+  }
+  #root .sale-page-stack .pos-product-card > div:not(.pos-product-image) :is(span,small) {
+    display: block;
+    margin: 0;
+    overflow: visible;
+    font-size: .825rem;
+    line-height: 1.35;
+    color: var(--workspace-muted);
+    font-weight: 450;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  #root .sale-page-stack .pos-product-card > div:not(.pos-product-image) span.sf-stock {
+    color: #136247;
+    font-size: .83rem;
+    font-weight: 700;
+  }
+  #root .sale-page-stack .pos-product-card > div:not(.pos-product-image) span.sf-stock-low { color: #975000; }
+  #root .sale-page-stack .sf-photo-product > .pos-product-card > b {
+    width: 100%;
+    align-self: stretch;
+    display: flex;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 1px;
+    margin: auto 0 0;
+    align-items: center;
+    justify-content: space-between;
+    color: #07563f;
+    font-size: 1rem;
+    line-height: 1.25;
+    font-weight: 800;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #root .sale-page-stack .pos-product-card > b > svg { width: 33px; height: 33px; padding: 7px; flex: none; border-radius: 9px; background: var(--workspace-pale); color: var(--workspace-green); }
+  #root .sale-page-stack .pos-product-card:hover:not(:disabled) > b > svg { background: var(--workspace-green); color: #fff; }
+  #root .sale-page-stack .pos-product-card.beauty-sale-unavailable:disabled { background: #f8faf9; opacity: 1; }
+  #root .sale-page-stack .pos-product-card:disabled .pos-product-image { opacity: .68; }
+  #root .sale-page-stack .pos-product-card.beauty-sale-unavailable > b { color: var(--workspace-muted); }
+  #root .sale-page-stack .beauty-sale-reason { align-self: start; background: #fcebe6; color: #873e29; }
+  #root .sale-page-stack .sf-view-sale, #root .sale-page-stack .sale-cart-heading .sf-to-products { display: none; }
+
+  /* A single scrollable basket keeps the last line and checkout within reach. */
+  #root .sale-page-stack .sale-cart-panel {
+    position: sticky;
+    top: calc(var(--workspace-bar) + 14px);
+    max-height: calc(100vh - var(--workspace-bar) - 28px);
+    max-height: calc(100dvh - var(--workspace-bar) - 28px);
+    overflow-y: auto;
+    border: 1px solid var(--workspace-line);
+    border-radius: 16px;
+    box-shadow: 0 2px 5px #103c2908;
+    background: #fff;
+    color: var(--workspace-ink);
+    scrollbar-width: thin;
+    scrollbar-color: #a8c9b9 transparent;
+    overflow-wrap: anywhere;
+  }
+  #root .sale-page-stack .sale-cart-heading { padding: 14px 18px 0; border: 0; gap: 8px; flex-wrap: wrap; }
+  #root .sale-page-stack .sale-cart-heading h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.21rem; letter-spacing: -.025em; }
+  #root .sale-page-stack .sale-cart-heading h2 span { padding: 4px 8px; font-size: .84rem; letter-spacing: normal; border-radius: 7px; color: #05583d; background: var(--workspace-pale); }
+  #root .sale-page-stack .sale-cart-heading button { min-height: 40px; font-size: .86rem; }
+  #root .sale-page-stack .sale-customer-select { padding: 10px 18px 16px; }
+  #root .sale-page-stack .sale-customer-select > div { grid-template-columns: minmax(0,1fr) 44px; }
+  #root .sale-page-stack .sale-customer-select :is(select,button) { border-radius: 10px; border: 1px solid #ccdfd5; min-height: 44px; min-width: 0; background-color: white; font-size: .94rem; }
+  #root .sale-page-stack .sale-customer-select button { color: var(--workspace-green); }
+  #root .sale-page-stack .cart-item-list { max-height: none; overflow: visible; padding: 0 18px; }
+  #root .sale-page-stack .cart-empty-state { min-height: clamp(124px, 22vh, 240px); color: var(--workspace-muted); font-size: .9rem; }
+  #root .sale-page-stack .cart-empty-state strong { font-size: .99rem; }
+  #root .sale-page-stack .cart-empty-state span { font-size: .88rem; }
+  #root .sale-page-stack .cart-item { padding: 12px 0; }
+  #root .sale-page-stack .cart-item:last-child { border-bottom: 0; }
+  #root .sale-page-stack .cart-item-heading { align-items: center; }
+  #root .sale-page-stack .cart-item-heading strong { font-size: .97rem; }
+  #root .sale-page-stack .cart-item-heading button { color: #686f6a; padding: 8px; border-radius: 6px; }
+  #root .sale-page-stack .cart-item-heading button:hover { color: #922b25; background: #fff0ee; }
+  #root .sale-page-stack .cart-item-controls { grid-template-columns: minmax(0, 126px) minmax(0,1fr); gap: 10px 12px; margin-top: 5px; }
+  #root .sale-page-stack .cart-item-controls > label { min-width: 0; gap: 6px; font-weight: 600; justify-content: flex-end; }
+  #root .sale-page-stack .cart-item-controls > label input { min-width: 0; max-width: 115px; min-height: 38px; font-size: .9rem; font-weight: 550; }
+  #root .sale-page-stack .cart-item-controls > strong { grid-column: 1 / -1; text-align: right; font-size: 1rem; }
+  #root .sale-page-stack .quantity-control { grid-template-columns: 36px minmax(0,1fr) 36px; color: var(--workspace-ink); overflow: visible; border-radius: 10px; }
+  #root .sale-page-stack .quantity-control :is(button,input) { min-width: 0; min-height: 37px; background: #fff; border-radius: 10px; color: #07654b; font-size: 1rem; }
+  #root .sale-page-stack .quantity-control input { appearance: textfield; padding: 0; }
+  #root .sale-page-stack .quantity-control input::-webkit-inner-spin-button { appearance: none; margin: 0; }
+  #root .sale-page-stack .sale-payment-area { padding: 16px 18px 18px; background: white; }
+  #root .sale-page-stack .sale-payment-area :is(select,input) { min-width: 0; max-width: 100%; }
+  #root .sale-page-stack .sale-totals { gap: 12px; }
+  #root .sale-page-stack .sale-totals > :is(div,label) { color: var(--workspace-muted); font-size: .93rem; }
+  #root .sale-page-stack .sale-totals > label > div { font-size: .83rem; gap: 8px; }
+  #root .sale-page-stack .sale-totals > label input { width: 96px; min-height: 38px; font-size: .92rem; }
+  #root .sale-page-stack .sale-totals > .sale-grand-total { font-size: 1.12rem; font-weight: 700; color: var(--workspace-ink); border-top-style: solid; padding-top: 15px; }
+  #root .sale-page-stack .sale-grand-total strong { font-size: 1.52rem; letter-spacing: -.035em; color: #07543e !important; text-align: right; }
+  #root .sale-page-stack .payment-method-grid { grid-template-columns: repeat(3, minmax(0,1fr)); margin: 18px 0; gap: 7px; }
+  #root .sale-page-stack .payment-method-grid button { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 78px; font-size: .84rem; line-height: 1.23; padding: 8px 4px; font-weight: 600; color: #385548; border-radius: 10px; }
+  #root .sale-page-stack .payment-method-grid button[aria-pressed=true] { background: #edf9f2; border-color: var(--workspace-green); box-shadow: inset 0 0 0 1px var(--workspace-green); color: #056145; }
+  #root .sale-page-stack .sale-payment-area > .full-width-button { width: 100%; min-height: 50px; font-weight: 700; }
+}
+@media screen and (max-width: 899px), screen and (min-width: 1021px) and (max-width: 1039px) {
+  #root .sale-page-stack .new-sale-layout { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  #root .sale-page-stack .sale-cart-panel { position: static; max-height: none; overflow: visible; width: 100%; }
+  #root .sale-page-stack .sf-view-sale {
+    position: sticky;
+    z-index: 3;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    justify-content: flex-start;
+    margin-top: 20px;
+    padding: 12px 15px;
+    min-height: 56px;
+    width: 100%;
+    border-radius: 13px;
+    background: #08694f;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 4px 19px #09322638;
+  }
+  #root .sale-page-stack .sf-view-sale span { padding: 3px 8px; border-radius: 7px; background: #ffffff26; }
+  #root .sale-page-stack .sf-view-sale strong { margin-left: auto; text-align: right; font-size: 1.12rem; overflow-wrap: anywhere; }
+  #root .sale-page-stack .sale-cart-heading .sf-to-products { display: inline-flex; align-items: center; gap: 4px; color: var(--workspace-green); }
+  #root .sale-page-stack .sale-product-catalog button { scroll-margin-bottom: 90px; }
+  #root .sale-page-stack .sale-cart-panel :is(select,input), #root .sale-page-stack .sale-product-toolbar select { font-size: 1rem; }
+  #root .sale-page-stack .quantity-control :is(button,input), #root .sale-page-stack .cart-item-controls > label input { min-height: 44px; }
+}
+@media screen {
+  @container catalogue (max-width: 590px) {
+    #root .sale-page-stack .sf-catalogue-search { gap: 9px; }
+    #root .sale-page-stack .sf-scan-toggle { width: 50px; padding: 0; }
+    #root .sale-page-stack .sf-scan-toggle span { display: none; }
+    #root .sale-page-stack .sf-catalogue-search input { padding-left: 36px; padding-right: 6px; }
+    #root .sale-page-stack .sf-catalogue-search .table-search svg { left: 10px; }
+    #root .sale-page-stack .pos-product-grid, #root .sale-page-stack .sf-product-grid .sale-product-category-section { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    #root .sale-page-stack .sf-photo-product > .pos-product-card { padding: 8px; gap: 8px; }
+    #root .sale-page-stack .pos-product-card > .pos-product-image { height: 112px; }
+    #root .sale-page-stack .sf-photo-product > .sf-photo-trigger { top: 11px; right: 11px; }
+    #root .sale-page-stack .pos-product-card > div:not(.pos-product-image) strong { font-size: .94rem; }
+    #root .sale-page-stack .sf-photo-product > .pos-product-card > b { font-size: .96rem; }
+    #root .sale-page-stack .beauty-sale-filters { gap: 4px 12px; justify-content: space-between; }
+    #root .sale-page-stack .beauty-sale-filters button { flex: none; gap: 4px; font-size: .84rem; }
+    #root .sale-page-stack .beauty-sale-filters b { font-size: .76rem; }
+  }
+  @container catalogue (max-width: 430px) {
+    #root .sale-page-stack #sale-scan-area section { grid-template-columns: minmax(0,1fr); }
+    #root .sale-page-stack .sf-photo-product > .pos-product-card > b { flex-wrap: wrap; }
+  }
+  @container catalogue (max-width: 339px) {
+    #root .sale-page-stack .beauty-sale-filters { gap: 3px; }
+    #root .sale-page-stack .beauty-sale-filters button { font-size: .78rem; }
+    #root .sale-page-stack .beauty-sale-filters b { padding: 2px 3px; }
+    #root .sale-page-stack .pos-product-card > b > svg { width: 27px; height: 27px; padding: 5px; }
+  }
+  @container catalogue (max-width: 270px) {
+    #root .sale-page-stack .pos-product-grid, #root .sale-page-stack .sf-product-grid .sale-product-category-section { grid-template-columns: minmax(0,1fr); }
+  }
+}
