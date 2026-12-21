@@ -6,7 +6,6 @@ import {
   LayoutGrid,
   ListTree,
   Minus,
-  Package,
   Plus,
   Printer,
   ScanLine,
@@ -21,8 +20,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import SaleBarcodeLookup from "../../components/sales/SaleBarcodeLookup";
-import ProductPhotoThumbnail from "../../components/products/ProductPhotoThumbnail";
-import ProductPhotoCapture, { ProductPhotoSessionProvider } from "../../components/products/ProductPhotoCapture";
+import CompactSaleProduct from "../../components/sales/CompactSaleProduct";
+import { ProductPhotoSessionProvider } from "../../components/products/ProductPhotoCapture";
 import Button from "../../components/ui/Button";
 import Modal from "../../components/ui/Modal";
 import PageHeader from "../../components/ui/PageHeader";
@@ -1039,51 +1038,19 @@ export default function NewSalePage() {
                             (isBeautySale && (inventoryLoading || Boolean(inventoryError)));
 
                           return (
-                            <div className="sf-photo-product" key={product.id}>
-                            <button
-                              type="button"
-                              className={reason ? "pos-product-card beauty-sale-unavailable" : "pos-product-card"}
+                            <CompactSaleProduct
                               key={product.id}
-                              onClick={() => addToCart(product)}
+                              product={product}
+                              groupLabel={group.showHeading ? group.label : ""}
+                              groupHeading={group.showHeading ? group.headingLabel : ""}
+                              variantSummary={variantSummary}
+                              stock={stock}
+                              low={low}
+                              reason={reason}
                               disabled={saleSaving || unavailable}
-                            >
-                              <span
-                                className={`pos-product-image ${
-                                  product.imageStyle ||
-                                  "product-generic"
-                                }`}
-                              >
-                                <Package className="sf-product-placeholder" size={36} strokeWidth={1.4} aria-hidden="true" />
-                                {product.imageUrl ? <ProductPhotoThumbnail key={product.id + product.imageUrl} product={product} /> : null}
-                                {product.designCode ? (
-                                  <b>{product.designCode}</b>
-                                ) : null}
-                              </span>
-
-                              <div>
-                                <strong>{product.name}</strong>
-                                {compactGrid && group.showHeading && group.label && group.label !== product.name && (
-                                  <span className="sf-product-group">{group.label}</span>
-                                )}
-                                {isBeautySale && product.sku && (
-                                  <small className="beauty-sale-sku">{product.sku}</small>
-                                )}
-                                {variantSummary ? (
-                                  <span>{variantSummary}</span>
-                                ) : null}
-                                <span className={low ? "sf-stock sf-stock-low" : "sf-stock"}>
-                                  {stock} {product.unit}(s)
-                                </span>
-                              </div>
-
-                              <b>
-                                {formatCurrency(product.sellingPrice)}
-                                {!reason && <Plus size={18} aria-hidden="true" />}
-                              </b>
-                              {reason && <small className="beauty-sale-reason">{reason}</small>}
-                            </button>
-                            {!reason && <ProductPhotoCapture product={product} disabled={saleSaving} />}
-                            </div>
+                              saving={saleSaving}
+                              onAdd={() => addToCart(product)}
+                            />
                           );
                         })}
                       </div>

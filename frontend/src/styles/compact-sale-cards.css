@@ -1,0 +1,227 @@
+/* Compact product picker. Only the catalogue on New sale uses these rules. */
+#root .sale-page-stack .sale-product-catalog .pos-product-grid,
+#root .sale-page-stack .sale-product-catalog.sf-product-grid .sale-product-category-section {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 10px;
+}
+
+#root .sale-page-stack .sf-photo-product.sf-compact-item {
+  --card-pad: 10px;
+  --thumb: 42px;
+  --control: 36px;
+  position: relative;
+}
+
+#root .sale-page-stack .sf-compact-item.sf-photo-product > .pos-product-card {
+  gap: 5px;
+  padding: var(--card-pad);
+  border-radius: 13px;
+  min-height: 0;
+}
+
+#root .sale-page-stack .sf-compact-item .pos-product-card > .pos-product-image {
+  width: var(--thumb);
+  height: var(--thumb);
+  min-height: 0;
+  place-items: center;
+  flex: none;
+  margin: 0 0 2px;
+  border-radius: 9px;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-product-placeholder {
+  width: 22px;
+  height: 22px;
+  color: #36785f;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-tools {
+  position: absolute;
+  top: calc(var(--card-pad) + 1px);
+  right: calc(var(--card-pad) + 1px);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--thumb);
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-tools > button,
+dialog.sf-compact-dialog header button {
+  position: static;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: var(--control, 38px);
+  height: var(--control, 38px);
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  flex: none;
+  border-radius: 10px;
+  border: 1px solid #dce9e3;
+  background: #fff;
+  color: #20664f;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-tools > button:hover:not(:disabled),
+dialog.sf-compact-dialog header button:hover {
+  background: #e7f6ef;
+  border-color: #99c9b5;
+}
+
+#root .sale-page-stack .sf-compact-item button:focus-visible,
+dialog.sf-compact-dialog button:focus-visible {
+  outline: 2px solid #0c785b;
+  outline-offset: 1px;
+}
+
+#root .sale-page-stack .sf-compact-item .pos-product-card :is(.sf-compact-name, .sf-compact-options) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-align: left;
+  margin: 0;
+  color: #113e30;
+  font-size: .95rem;
+  font-weight: 750;
+  line-height: 1.22;
+}
+
+#root .sale-page-stack .sf-compact-item .pos-product-card .sf-compact-options {
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #456257;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-reference {
+  margin-top: auto;
+  padding-top: 2px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  min-width: 0;
+  font-size: .76rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-sku {
+  color: #52695f;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-reference :is(.sf-stock, .beauty-sale-reason) {
+  display: inline-block;
+  padding: 3px 7px;
+  margin: 0 0 0 auto;
+  background: #e5f6ed;
+  border-radius: 7px;
+  color: #066043;
+  font: inherit;
+  font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-reference .sf-stock-low {
+  color: #894300;
+  background: #fff1d9;
+}
+
+#root .sale-page-stack .sf-compact-item .sf-compact-reference .beauty-sale-reason {
+  color: #8b3827;
+  background: #fcebe6;
+}
+
+#root .sale-page-stack .sf-photo-product.sf-compact-item > .pos-product-card > b {
+  margin: 2px 0 0;
+  padding: 6px 0 0;
+  min-height: 37px;
+  border-top: 1px solid #e5eee9;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#root .sale-page-stack .sf-compact-item .pos-product-card > b > svg {
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  padding: 5px;
+}
+
+@container catalogue (max-width: 539px) {
+  #root .sale-page-stack .sale-product-catalog .pos-product-grid,
+  #root .sale-page-stack .sale-product-catalog.sf-product-grid .sale-product-category-section {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #root .sale-page-stack .sf-photo-product.sf-compact-item {
+    --card-pad: 8px;
+    --thumb: 38px;
+  }
+}
+
+@container catalogue (max-width: 330px) {
+  #root .sale-page-stack .sf-photo-product.sf-compact-item {
+    --card-pad: 7px;
+    --thumb: 34px;
+    --control: 34px;
+  }
+}
+
+@container catalogue (max-width: 277px) {
+  #root .sale-page-stack .sale-product-catalog .pos-product-grid,
+  #root .sale-page-stack .sale-product-catalog.sf-product-grid .sale-product-category-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The standalone details dialog renders in a portal outside the catalogue. */
+dialog.sf-compact-dialog {
+  margin: auto;
+  padding: 0;
+  color: #143e30;
+  width: min(420px, 92vw);
+  max-height: 86vh;
+  max-height: 86dvh;
+  border: 0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 25px 70px #0a342e40;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+dialog.sf-compact-dialog::backdrop { background: #0b2a248c; }
+dialog.sf-compact-dialog > div { padding: 20px; }
+dialog.sf-compact-dialog header { display: flex; align-items: start; gap: 10px; justify-content: space-between; }
+dialog.sf-compact-dialog h2 { font-size: 1.2rem; line-height: 1.25; margin: 6px 0; }
+dialog.sf-compact-dialog strong { color: #076449; font-size: 1.1rem; }
+dialog.sf-compact-dialog img { display: block; width: 100%; max-height: 25vh; object-fit: contain; margin-top: 12px; }
+dialog.sf-compact-dialog dl { margin: 16px 0 0; }
+dialog.sf-compact-dialog dl div {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 12px;
+  border-top: 1px solid #e0ebe5;
+  padding: 10px 0;
+  line-height: 1.45;
+  font-size: .9rem;
+}
+dialog.sf-compact-dialog dt { color: #536d62; font-weight: 600; }
+dialog.sf-compact-dialog dd { margin: 0; }
