@@ -1,5 +1,6 @@
 import { Plus, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { ProductDraftNotice, useProductDraft, useProductDraftKey } from "./ProductDraft";
 
 import { dealerCatalogForBusinessType } from "../../data/dealerCatalog";
 import { retailInventoryConfig } from "../../data/retailInventoryConfig";
@@ -33,8 +34,7 @@ function normalizeAdditionalSpecifications(retailDetails) {
     .map((item) => ({
       label: String(item?.label ?? ""),
       value: String(item?.value ?? ""),
-    }))
-    .filter((item) => item.label || item.value);
+    }));
 }
 
 function buildInitialForm(product, config) {
@@ -94,7 +94,15 @@ function cleanRetailDetails(retailDetails) {
   return cleaned;
 }
 
-export default function RetailProductFormModal({
+export default function RetailProductFormModal(props) {
+  const scope = useProductDraftKey("retail");
+  if (!props.open) return null;
+  const session = props.product ? "edit:" + props.product.id : "add:" + scope;
+  return <RetailProductFormSession key={session} {...props} draftKey={props.product ? null : scope} />;
+}
+
+function RetailProductFormSession({
+  draftKey,
   open,
   onClose,
   onSave,
@@ -110,7 +118,8 @@ export default function RetailProductFormModal({
     () => retailBrandSuggestions(businessType),
     [businessType],
   );
-  const [form, setForm] = useState(() => buildInitialForm(product, config));
+  const draft = useProductDraft(draftKey, () => buildInitialForm(product, config));
+  const { form, setForm } = draft;
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [barcodeBlocked, setBarcodeBlocked] = useState(false);
@@ -121,13 +130,13 @@ export default function RetailProductFormModal({
     [businessType, form.category],
   );
 
-  useEffect(() => {
-    if (!open) return;
-    setForm(buildInitialForm(product, config));
+  function discardDraft() {
+    draft.clear();
     setError("");
-    setIsSaving(false);
     setBarcodeBlocked(false);
-  }, [config, open, product]);
+    // Cancels any in-flight catalogue request and camera when starting over.
+    setIntakeEpoch(value => value + 1);
+  }
 
   if (!config) return null;
 
@@ -217,8 +226,8 @@ export default function RetailProductFormModal({
         category: form.category.trim(),
         retailDetails: cleanRetailDetails(form.retailDetails),
       });
+      if (!product && !draft.clear()) return;
       if (!product && event.nativeEvent.submitter?.dataset.scanNext === "true") {
-        setForm(buildInitialForm(null, config));
         setBarcodeBlocked(false);
         setIntakeEpoch(value => value + 1);
       } else {
@@ -247,7 +256,17 @@ export default function RetailProductFormModal({
     >
       {error ? <div className="form-alert form-alert-error">{error}</div> : null}
 
-      <form className="product-form retail-product-form" onSubmit={handleSubmit}>
+      {!product && (
+        <ProductDraftNotice
+          key={draft.active ? "active" : "new"}
+          draft={draft}
+          disabled={isSaving}
+          onDiscard={discardDraft}
+        />
+      )}
+
+      <form className="product-form retail-product-form" aria-busy={isSaving} onSubmit={handleSubmit}>
+        <fieldset className="sf-product-inputs" disabled={isSaving && !product}>
         {businessType === "provision_mini_mart" && <MiniMartBarcodeIntake
           key={intakeEpoch}
           value={form.retailDetails?.barcode || ""}
@@ -493,9 +512,11 @@ export default function RetailProductFormModal({
           </label>
         </div>
 
+        </fieldset>
+
         <div className="modal-form-actions">
           <Button variant="secondary" onClick={handleClose} disabled={isSaving}>
-            Cancel
+            {!product && draft.active ? "Close" : "Cancel"}
           </Button>
           {businessType === "provision_mini_mart" && !product && <Button type="submit" data-scan-next="true" disabled={isSaving || barcodeBlocked}>Save & scan next</Button>}
           <Button type="submit" disabled={isSaving || barcodeBlocked}>

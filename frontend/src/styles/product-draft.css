@@ -1,0 +1,46 @@
+/* The draft status belongs only to the two new-product forms. */
+.modal-body .sf-product-draft {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  min-height: 48px;
+  padding: 6px 10px 6px 12px;
+  margin-bottom: 14px;
+  border: 1px solid #c9e6da;
+  border-radius: 12px;
+  background: #f0faf5;
+  color: #155b45;
+  font-size: .85rem;
+  line-height: 1.4;
+  font-weight: 550;
+}
+.modal-body .sf-product-draft[data-warn="true"] {
+  border-color: #edd5ac;
+  background: #fff8eb;
+  color: #7e470d;
+}
+.modal-body .sf-product-draft [role="status"] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 175px;
+}
+.modal-body .sf-product-draft svg { flex: none; }
+.modal-body .sf-draft-actions { display: flex; flex-wrap: wrap; gap: 4px; margin-left: auto; }
+.modal-body .sf-draft-actions button {
+  background: #fff;
+  color: #18513f;
+  border: 1px solid #bfdcd0;
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 36px;
+  font-size: .8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.modal-body .sf-draft-actions .sf-draft-delete { color: #fff; background: #ac372e; border-color: #ac372e; }
+.modal-body .sf-draft-actions button:focus-visible { outline: 2px solid #146c54; outline-offset: 2px; }
+.modal-body .sf-draft-actions button:disabled { opacity: .55; cursor: wait; }
+.product-form > fieldset.sf-product-inputs { display: contents; }

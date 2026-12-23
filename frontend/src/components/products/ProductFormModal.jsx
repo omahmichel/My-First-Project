@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { ProductDraftNotice, useProductDraft, useProductDraftKey } from "./ProductDraft";
 
 import Button from "../ui/Button";
 import Modal from "../ui/Modal";
@@ -37,7 +38,15 @@ function productTypesForBusiness(businessType) {
   ];
 }
 
-export default function ProductFormModal({
+export default function ProductFormModal(props) {
+  const scope = useProductDraftKey(props.defaultType || "standard");
+  if (!props.open) return null;
+  const session = props.product ? "edit:" + props.product.id : "add:" + scope;
+  return <ProductFormSession key={session} {...props} draftKey={props.product ? null : scope} />;
+}
+
+function ProductFormSession({
+  draftKey,
   open,
   onClose,
   onSave,
@@ -45,7 +54,6 @@ export default function ProductFormModal({
   defaultType = "standard",
   businessType = null,
 }) {
-  const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const resolvedBusinessType =
@@ -54,32 +62,33 @@ export default function ProductFormModal({
   const workspaceDefaultType =
     resolvedBusinessType === "boutique" ? "fashion" : defaultType;
 
-  useEffect(() => {
-    if (!open) return;
-    setForm(
-      product
-        ? {
-            ...emptyForm,
-            ...product,
-            businessType: resolvedBusinessType,
-            stock: String(product.stock ?? ""),
-            costPrice: String(product.costPrice ?? ""),
-            sellingPrice: String(product.sellingPrice ?? ""),
-            lowStockLevel: String(product.lowStockLevel ?? ""),
-            loosePieces: String(product.loosePieces ?? ""),
-            piecesPerBox: String(product.piecesPerBox ?? ""),
-            sqmPerBox: String(product.sqmPerBox ?? ""),
-          }
-        : {
-            ...emptyForm,
-            productType: workspaceDefaultType,
-            businessType: resolvedBusinessType,
-            unit: workspaceDefaultType === "tile" ? "box" : "piece",
-          },
-    );
+  const draft = useProductDraft(draftKey, () =>
+    product
+      ? {
+          ...emptyForm,
+          ...product,
+          businessType: resolvedBusinessType,
+          stock: String(product.stock ?? ""),
+          costPrice: String(product.costPrice ?? ""),
+          sellingPrice: String(product.sellingPrice ?? ""),
+          lowStockLevel: String(product.lowStockLevel ?? ""),
+          loosePieces: String(product.loosePieces ?? ""),
+          piecesPerBox: String(product.piecesPerBox ?? ""),
+          sqmPerBox: String(product.sqmPerBox ?? ""),
+        }
+      : {
+          ...emptyForm,
+          productType: workspaceDefaultType,
+          businessType: resolvedBusinessType,
+          unit: workspaceDefaultType === "tile" ? "box" : "piece",
+        }
+  );
+  const { form, setForm } = draft;
+
+  function discardDraft() {
+    draft.clear();
     setError("");
-    setIsSaving(false);
-  }, [open, product, resolvedBusinessType, workspaceDefaultType]);
+  }
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -113,6 +122,7 @@ export default function ProductFormModal({
 
     try {
       await onSave(form);
+      if (!product && !draft.clear()) return;
       onClose();
     } catch (saveError) {
       setError(saveError.message);
@@ -136,7 +146,17 @@ export default function ProductFormModal({
     >
       {error ? <div className="form-alert form-alert-error">{error}</div> : null}
 
-      <form className="product-form" onSubmit={handleSubmit}>
+      {!product && (
+        <ProductDraftNotice
+          key={draft.active ? "active" : "new"}
+          draft={draft}
+          disabled={isSaving}
+          onDiscard={discardDraft}
+        />
+      )}
+
+      <form className="product-form" aria-busy={isSaving} onSubmit={handleSubmit}>
+        <fieldset className="sf-product-inputs" disabled={isSaving && !product}>
         <div className="form-section-heading">
           <span>General information</span>
           <p>Fields marked with an asterisk are required.</p>
@@ -291,9 +311,11 @@ export default function ProductFormModal({
           </label>
         </div>
 
+        </fieldset>
+
         <div className="modal-form-actions">
           <Button variant="secondary" onClick={handleClose} disabled={isSaving}>
-            Cancel
+            {!product && draft.active ? "Close" : "Cancel"}
           </Button>
           <Button type="submit" disabled={isSaving}>
             {isSaving
