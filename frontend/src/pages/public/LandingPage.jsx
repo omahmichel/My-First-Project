@@ -109,6 +109,7 @@ export default function LandingPage() {
             <a href="#features" className="sf-landing-nav-icon" aria-label="Features" title="Features" onClick={() => setMenuOpen(false)}><Layers3 size={22} strokeWidth={2.2} aria-hidden="true" /></a>
             <a href="#devices" className="sf-landing-nav-icon" aria-label="Devices" title="Devices" onClick={() => setMenuOpen(false)}><Laptop size={22} strokeWidth={2.2} aria-hidden="true" /></a>
             <a href="#pricing" className="sf-landing-nav-icon" aria-label="Pricing" title="Pricing" onClick={() => setMenuOpen(false)}><ReceiptText size={22} strokeWidth={2.2} aria-hidden="true" /></a>
+          <a href="/mike/index.html" target="_blank" rel="noopener noreferrer" style={{display:"inline-flex",alignItems:"center",gap:6,color:"#075939",background:"#e1f8ec",padding:"9px 13px",borderRadius:24,fontWeight:700,fontSize:14,whiteSpace:"nowrap"}}>Visit Mike’s Website <span aria-hidden="true">↗</span></a>
           </nav>
 
           <div className="marketing-actions">
